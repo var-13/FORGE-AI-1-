@@ -1,0 +1,21 @@
+SYNTHESIS PROMPT - DEMO B (SHIP-SPARES PROCUREMENT ASSISTANT)
+Purpose: Reproducibly synthesize one ship-spares catalogue CSV and two supplier PDF documents for a synthetic marine procurement department clearly marked as synthetic demonstration data.
+
+Requirements encoded into the generated documents:
+1. Clearly mark all files as "SYNTHETIC DEMONSTRATION DATA - FOR TESTING ONLY".
+2. Document 1 (spares_catalogue.csv):
+   - 18 realistic marine spare parts with columns:
+     part_number, part_name, category, compatible_engine, unit_price_usd, stock_qty, lead_time_days, primary_supplier_code, min_order_qty, notes
+   - Include main engine injectors, cylinder liners, turbocharger bearings, bilge pump seals, purifier bowl O-rings, lube oil filters, exhaust valves, and emergency valve kits.
+3. Document 2 (supplier_a_nordic_marine.pdf):
+   - Supplier Code: SUP-NORDIC (Nordic Marine Spares AS, Bergen, Norway).
+   - Payment terms: Net 45 days; Currency: USD or EUR; Incoterms: CIF Rotterdam / FOB Bergen.
+   - Warranty: 12 months from installation or 18 months from delivery (whichever comes first) for OEM-certified parts.
+   - Emergency AOG/Vessel-Down dispatch: +18% surcharge for 24-hour air-freight dispatch.
+   - Explicitly NOT covered: Customs brokerage fees inside destination ports, hazardous refrigerant shipping, installation labor.
+4. Document 3 (supplier_b_pacific_propulsion.pdf):
+   - Supplier Code: SUP-PACIFIC (Pacific Propulsion Supply Pte Ltd, Singapore).
+   - Payment terms: Net 30 days; Incoterms: FOB Singapore / DDP Port Klang.
+   - Volume discount: 5% discount for orders >= 10 units of same SKU; 10% discount for orders >= 25 units.
+   - Return policy: 15% restocking fee for unopened standard parts returned within 30 days; non-returnable custom gaskets.
+   - Ambiguous/partial area: Fuel-system calibration requires OEM technician sign-off not detailed in supplier terms.

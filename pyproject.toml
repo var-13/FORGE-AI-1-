@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forgeai"
+version = "0.1.0"
+description = "ForgeAI - The Agent That Builds Agents: Autonomous agent synthesis, evaluation, and targeted optimization."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7.0,<3.0.0",
+    "pyyaml>=6.0.1",
+    "httpx>=0.27.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "pypdf>=5.0.0",
+    "python-docx>=1.1.0",
+    "reportlab>=4.2.0",
+    "rank-bm25>=0.2.2",
+    "scikit-learn>=1.5.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-mock>=3.14.0",
+]
+
+[project.scripts]
+forgeai = "forgeai.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["forgeai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "unit: Fast offline unit tests using deterministic fixtures or mocks",
+    "integration: Multi-component integration tests using mocked LLM providers",
+    "real_llm: Tests requiring a live Ollama or OpenAI-compatible LLM server",
+]

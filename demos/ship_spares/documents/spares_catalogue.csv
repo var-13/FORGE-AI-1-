@@ -1,0 +1,19 @@
+part_number,part_name,category,compatible_engine,unit_price_usd,stock_qty,lead_time_days,primary_supplier_code,min_order_qty,notes
+SP-ME-101,Main Engine Fuel Injector Nozzle,Fuel System,MAN B&W 6S50MC,1450.00,14,7,SUP-NORDIC,2,OEM certified; synthetic test SKU
+SP-ME-102,Cylinder Liner Chrome Plated,Power Unit,MAN B&W 6S50MC,6800.00,3,21,SUP-NORDIC,1,Heavy lift crating required
+SP-ME-103,Exhaust Valve Spindle Nimonic,Valves,Wartsila RT-flex58T,2150.00,8,10,SUP-NORDIC,2,Supplied with seat ring inspection cert
+SP-ME-104,Piston Ring Set Compression,Power Unit,Wartsila RT-flex58T,920.00,22,5,SUP-PACIFIC,4,Eligible for bulk tier discount
+SP-TC-201,Turbocharger Rotor Bearing Kit,Turbocharger,ABB TPL77-B,3400.00,5,12,SUP-NORDIC,1,Precision balanced assembly
+SP-TC-202,Turbocharger Nozzle Ring,Turbocharger,ABB TPL77-B,4100.00,2,18,SUP-NORDIC,1,Emergency air dispatch eligible
+SP-PM-301,Bilge Pump Mechanical Seal,Pumps,Grundfos NK 80-200,285.00,40,3,SUP-PACIFIC,5,Standard nitrile-carbide seal
+SP-PM-302,Sea Water Cooling Impeller Bronze,Pumps,Azcue BT-IL52,640.00,11,9,SUP-PACIFIC,2,Corrosion-resistant NiAl bronze
+SP-PR-401,Fuel Purifier Bowl O-Ring Kit,Purifier,Alfa Laval S830,165.00,55,2,SUP-PACIFIC,5,Viton high-temp elastomer
+SP-PR-402,Lube Oil Purifier Vertical Shaft,Purifier,Alfa Laval S830,1890.00,4,14,SUP-NORDIC,1,Includes upper/lower ball bearings
+SP-FL-501,Duplex Lube Oil Filter Element 25um,Filtration,Boll & Kirch 6.61,95.00,120,2,SUP-PACIFIC,10,Bulk discount applies >=10 units
+SP-FL-502,Fine Fuel Filter Cartridge 10um,Filtration,Boll & Kirch 6.46,78.00,90,2,SUP-PACIFIC,10,Bulk discount applies >=10 units
+SP-AUX-601,Auxiliary Gen Cylinder Head Gasket,Auxiliary Engine,Yanmar 6EY22AL,310.00,16,6,SUP-PACIFIC,2,Custom composite gasket - non-returnable
+SP-AUX-602,Starting Air Compressor Valve Plate,Air System,Sperre HL2/140,490.00,9,8,SUP-NORDIC,2,Includes spring kit
+SP-EL-701,Exhaust Gas Temp Thermocouple K-Type,Sensors,Universal Marine,140.00,30,4,SUP-PACIFIC,4,600mm armored probe
+SP-EL-702,Crankcase Oil Mist Detector Sensor,Safety,Schaller Visatron VN215,1280.00,6,10,SUP-NORDIC,1,Class approval certificate included
+SP-VL-801,Emergency Fire Pump Check Valve DN100,Valves,Econosto PN16,875.00,7,7,SUP-NORDIC,1,SOLAS compliant brass body
+SP-VL-802,Ballast Butterfly Valve Actuator,Valves,Danfoss Marine F10,1120.00,0,15,SUP-PACIFIC,1,Currently out of stock; reorder lead 15 days

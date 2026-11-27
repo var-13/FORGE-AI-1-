@@ -1,0 +1,27 @@
+provider:
+  name: ollama
+  ollama_base_url: http://localhost:11434
+  openai_base_url: https://api.openai.com/v1
+  model: qwen2.5:7b
+  judge_model: qwen2.5:7b
+  temperature: 0.2
+  judge_temperature: 0.0
+  timeout_seconds: 120
+  max_retries: 2
+
+pipeline:
+  max_intake_questions: 5
+  min_eval_cases: 20
+  max_optimization_iterations: 3
+  acceptance_threshold: 0.80
+  default_chunk_size: 700
+  default_chunk_overlap: 120
+  default_top_k: 5
+  default_lexical_weight: 0.55
+
+paths:
+  generated_dir: generated
+  evaluations_dir: evaluations
+  reports_dir: reports
+  logs_dir: logs
+  prompts_dir: prompts

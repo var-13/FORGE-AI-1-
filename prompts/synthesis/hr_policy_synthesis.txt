@@ -1,0 +1,18 @@
+SYNTHESIS PROMPT - DEMO A (HR POLICY ASSISTANT)
+Purpose: Reproducibly synthesize two multi-page PDF policy documents for a synthetic maritime company ("BlueWave Marine Logistics Ltd. - Shore Staff") clearly marked as synthetic demonstration data.
+
+Requirements encoded into the generated documents:
+1. Clearly state in headers/footers: "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY".
+2. Document 1 (shore_staff_leave_policy.pdf):
+   - Scope: Shore-based permanent and fixed-term office staff only (explicitly excludes offshore/seafarer vessel crew).
+   - Annual leave entitlement: 24 working days/year, accrues at 2.0 days/month, max carryover 5 days until March 31.
+   - Sick leave: 12 paid days/year; medical certificate required for absences exceeding 2 consecutive days.
+   - Parental leave: 16 weeks paid maternity leave, 4 weeks paid paternity leave, minimum 6 months tenure.
+   - Compassionate/bereavement leave: 5 paid days for immediate family.
+   - Explicitly out-of-scope / not covered: salary bands, bonus structure, health insurance claims, offshore crew rotation schedules.
+3. Document 2 (shore_staff_attendance_policy.pdf):
+   - Core office hours: 09:00-17:30 Monday-Friday; flexible window 08:00-10:00 arrival; 15-minute grace period.
+   - Hybrid work: Up to 2 remote days per week (Tue/Thu/Fri eligible) with line manager approval after 3-month probation.
+   - Overtime: Pre-approved in writing only; compensatory time off (1.5x) for weekend work; non-exempt shore coordinators only.
+   - Repeated tardiness: 3 unexcused late arrivals (>15 min) in a 30-day rolling window triggers written HR warning.
+   - Ambiguous/partial area: International travel per-diem reimbursement requires Finance Travel Policy (not included in HR folder).
