@@ -13,6 +13,7 @@ Rules:
    - "ungroundable": NONE of the essential requested capabilities are supported by the documents.
 6. Set "can_proceed" to false ONLY when decision is "ungroundable".
 7. Never manufacture evidence or cite files/pages that were not provided.
+8. Keep output concise: include at most 6 short "evidence_references" excerpts (<=15 words each) and a brief 1-2 sentence "reasoning".
 
 Return ONLY valid JSON matching this schema:
 {

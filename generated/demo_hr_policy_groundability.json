@@ -1,0 +1,54 @@
+{
+  "decision": "partially_grounded",
+  "can_proceed": true,
+  "supported_requirements": [
+    "annual leave",
+    "sick leave"
+  ],
+  "partially_supported_requirements": [
+    "working hours",
+    "attendance rules"
+  ],
+  "unsupported_requirements": [
+    "parental leave",
+    "hybrid remote work",
+    "overtime"
+  ],
+  "ambiguous_requirements": [],
+  "required_refusals": [
+    "offshore seafarer crew rotations",
+    "salaries",
+    "bonuses",
+    "external topics not in the policy files",
+    "parental leave",
+    "hybrid remote work",
+    "overtime"
+  ],
+  "evidence_references": [
+    {
+      "source_file": "shore_staff_leave_policy.pdf",
+      "page_or_row": "page 2",
+      "excerpt": "leave or 4 weeks of paid paternity/partner leave, to be taken within 12 months of birth or adoption placement.",
+      "supports_topic": "parental leave"
+    },
+    {
+      "source_file": "shore_staff_leave_policy.pdf",
+      "page_or_row": "page 1",
+      "excerpt": "Up to 5 unused annual leave days may be carried over into the next calendar year, provided they are used before March 31.",
+      "supports_topic": "annual leave"
+    },
+    {
+      "source_file": "shore_staff_attendance_policy.pdf",
+      "page_or_row": "page 1",
+      "excerpt": "Standard full-time shore working hours are 40 hours per week, Monday through Friday.",
+      "supports_topic": "working hours"
+    },
+    {
+      "source_file": "shore_staff_attendance_policy.pdf",
+      "page_or_row": "page 1",
+      "excerpt": "A 15-minute grace period applies after an employee's scheduled start time.",
+      "supports_topic": "attendance rules"
+    }
+  ],
+  "reasoning": "The documents support annual leave and sick leave, but lack evidence for parental leave, hybrid remote work, and overtime. The assistant can refuse questions about offshore seafarer crew rotations, salaries, bonuses, and external topics not in the policy files."
+}

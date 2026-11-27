@@ -161,6 +161,10 @@ class CriticOptimizer:
             (versions_dir / f"{initial_agent.agent_id}_v{initial_agent.version}.json").write_text(
                 initial_agent.model_dump_json(indent=2), encoding="utf-8"
             )
+            import json as _json
+            (versions_dir / "traces_iter_0.json").write_text(
+                _json.dumps([t.model_dump() for t in initial_traces], indent=2), encoding="utf-8"
+            )
 
         for iteration in range(1, self.max_iterations + 1):
             failed = [c for c in current_scorecard.case_results if not c.passed]
@@ -210,6 +214,10 @@ class CriticOptimizer:
                 (versions_dir / f"{candidate_agent.agent_id}_v{candidate_agent.version}.json").write_text(
                     candidate_agent.model_dump_json(indent=2), encoding="utf-8"
                 )
+                import json as _json
+                (versions_dir / f"traces_iter_{iteration}.json").write_text(
+                    _json.dumps([t.model_dump() for t in new_traces], indent=2), encoding="utf-8"
+                )
 
             if not reverted:
                 current_agent = candidate_agent
@@ -230,7 +238,7 @@ class CriticOptimizer:
         failed = [j for j in scorecard.case_results if not j.passed]
 
         failure_blocks: list[str] = []
-        for j in failed[:12]:
+        for j in failed[:6]:
             case = case_map.get(j.case_id)
             trace = trace_map.get(j.case_id)
             chunks_meta = (
@@ -244,7 +252,7 @@ class CriticOptimizer:
                 f"  must_refuse={j.should_refuse}, refused={j.refused}, grounded={j.grounded}, "
                 f"facts_correct={j.facts_correct}, citations_valid={j.citations_valid}\n"
                 f"  Expected sources: {case.expected_sources if case else []} | Retrieved: [{chunks_meta}]\n"
-                f"  Response snippet: {(trace.response[:250] if trace else '')}\n"
+                f"  Response snippet: {(trace.response[:180] if trace else '')}\n"
                 f"  Judge rationale: {j.llm_rationale} | Notes: {j.deterministic_notes}"
             )
 

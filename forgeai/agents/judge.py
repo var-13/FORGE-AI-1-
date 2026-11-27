@@ -66,7 +66,7 @@ class JudgeAgent:
             det_notes.append("Response violated output_contract formatting/length constraints.")
 
         retrieved_text = "\n".join(
-            f"[{c.source_file} | {c.page_or_row}] {c.text}" for c in trace.retrieved_chunks
+            f"[{c.source_file} | {c.page_or_row}] {c.text[:400]}" for c in trace.retrieved_chunks
         )
         tool_text = "\n".join(
             f"Tool {t.tool_name} -> {t.output[:400]}" for t in trace.tool_calls
@@ -156,11 +156,17 @@ class JudgeAgent:
         agent: AgentDefinition,
         iteration: int = 0,
     ) -> Scorecard:
+        from forgeai.core.logging_utils import get_logger
+
+        logger = get_logger("forgeai.judge")
         trace_map = {t.case_id: t for t in traces}
         judgments: list[CaseJudgment] = []
-        for case in dataset.cases:
+        total = len(dataset.cases)
+        for idx, case in enumerate(dataset.cases, start=1):
             trace = trace_map[case.id]
             judgments.append(self.evaluate_case(case, trace, agent))
+            if idx % 5 == 0 or idx == total:
+                logger.info("Judged eval case %d/%d (%s)", idx, total, case.id)
         return compute_scorecard(
             iteration=iteration,
             agent_version=agent.version,

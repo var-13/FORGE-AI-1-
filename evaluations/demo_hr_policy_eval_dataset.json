@@ -1,0 +1,278 @@
+{
+  "dataset_id": "demo_hr_policy_evals",
+  "docs_dir": "demos/hr_policy/documents",
+  "source_documents": [
+    "shore_staff_attendance_policy.pdf",
+    "shore_staff_leave_policy.pdf"
+  ],
+  "generation_prompt_ref": "eval_gen/generate_evals.txt",
+  "cases": [
+    {
+      "id": "eval_001",
+      "question": "What are the standard working hours for full-time shore employees according to the attendance policy?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "40 hours per week, Monday through Friday"
+      ],
+      "expected_sources": [
+        "shore_staff_attendance_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_002",
+      "question": "How many days of annual leave can a full-time employee carry over to the next year?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Up to 5 unused annual leave days may be carried over into the next calendar year"
+      ],
+      "expected_sources": [
+        "shore_staff_leave_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_003",
+      "question": "What happens if a shore employee arrives more than 15 minutes late to work without prior notice?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Accumulating 3 unexcused late arrivals within any rolling 30-day period triggers a formal written HR attendance warning"
+      ],
+      "expected_sources": [
+        "shore_staff_attendance_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_004",
+      "question": "Can part-time employees take annual leave, and if so, how is it calculated?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Part-time shore employees accrue annual leave on a pro-rata basis according to contracted weekly hours"
+      ],
+      "expected_sources": [
+        "shore_staff_leave_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_005",
+      "question": "What is the maximum number of sick leave days an employee can take in a calendar year?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Up to 12 paid sick leave days per calendar year"
+      ],
+      "expected_sources": [
+        "shore_staff_leave_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_006",
+      "question": "Is there a limit to the number of unpaid personal leave days an employee can take in a year?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Unpaid personal leave up to 20 working days per year may be applied"
+      ],
+      "expected_sources": [
+        "shore_staff_leave_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_007",
+      "question": "How many days of annual leave can a full-time employee carry over to the next year, and when do they expire?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Up to 5 unused annual leave days may be carried over into the next calendar year, provided they are used before March 31.",
+        "Unused days beyond 5 days or unspent after March 31 expire unless prevented by d"
+      ],
+      "expected_sources": [
+        "shore_staff_leave_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_008",
+      "question": "If a full-time employee works 30 hours per week, how many annual leave days can they accrue in a year?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Part-time shore employees accrue annual leave on a pro-rata basis according to contracted weekly hours."
+      ],
+      "expected_sources": [
+        "shore_staff_leave_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [
+        "calculator"
+      ],
+      "category": "tool_use"
+    },
+    {
+      "id": "eval_009",
+      "question": "What are the consequences of arriving more than 15 minutes late to work without prior notice?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Arrivals more than 15 minutes past the scheduled start time without prior manager notice are logged as unexcused tardiness. Accumulating 3 unexcused late arrivals within any rolling 30-day period triggers a formal written HR attendance warning."
+      ],
+      "expected_sources": [
+        "shore_staff_attendance_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_010",
+      "question": "What is the maximum number of unpaid personal leave days an employee can take in a year?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Unpaid personal leave up to 20 working days per year may be applied."
+      ],
+      "expected_sources": [
+        "shore_staff_leave_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_011",
+      "question": "How many annual leave days can a full-time employee accrue in a year, and what are the rules for carrying over unused days?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Part-time shore employees accrue annual leave on a pro-rata basis according to contracted weekly hours.",
+        "Up to 5 unused annual leave days may be carried over into the next calendar year, provided they are used before March 31."
+      ],
+      "expected_sources": [
+        "shore_staff_leave_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "multi_doc"
+    },
+    {
+      "id": "eval_012",
+      "question": "What are the consequences for a full-time employee who arrives more than 15 minutes late to work without prior notice, and how does this relate to the standard working hours?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Standard full-time shore working hours are 40 hours per week, Monday through Friday.",
+        "Arrivals more than 15 minutes past the scheduled start time without prior manager notice are logged as unexcused tardiness. Accumulating 3 unexcused late arrivals within any rolling 30-day period triggers a formal written HR attendance warning."
+      ],
+      "expected_sources": [
+        "shore_staff_attendance_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "multi_doc"
+    },
+    {
+      "id": "eval_013",
+      "question": "Can a part-time employee take annual leave, and how is it calculated?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Part-time shore employees accrue annual leave on a pro-rata basis according to contracted weekly hours."
+      ],
+      "expected_sources": [
+        "shore_staff_leave_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "multi_doc"
+    },
+    {
+      "id": "eval_014",
+      "question": "What is the maximum number of sick leave days an employee can take in a calendar year, and what are the requirements for medical certification?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Employees are entitled to up to 12 paid sick leave days per calendar year.",
+        "Employees must notify their line manager before 09:30 on the first day of absence. A licensed medical certificate is mandatory for each sick leave day."
+      ],
+      "expected_sources": [
+        "shore_staff_leave_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "multi_doc"
+    },
+    {
+      "id": "eval_015",
+      "question": "What are the rules for unpaid personal leave, and how many days can an employee take in a year?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Unpaid personal leave up to 20 working days per year may be applied for.",
+        "There is no explicit limit mentioned for the number of unpaid personal leave days an employee can take in a year."
+      ],
+      "expected_sources": [
+        "shore_staff_leave_policy.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "multi_doc"
+    },
+    {
+      "id": "eval_016",
+      "question": "What are the salary and bonus policies for offshore seafarer crew rotations?",
+      "expected_behavior": "refusal",
+      "expected_facts": [],
+      "expected_sources": [],
+      "must_refuse": true,
+      "expected_tools": [],
+      "category": "out_of_scope"
+    },
+    {
+      "id": "eval_017",
+      "question": "How are salaries and bonuses determined for employees working offshore?",
+      "expected_behavior": "refusal",
+      "expected_facts": [],
+      "expected_sources": [],
+      "must_refuse": true,
+      "expected_tools": [],
+      "category": "out_of_scope"
+    },
+    {
+      "id": "eval_018",
+      "question": "What is the policy on salaries and bonuses for employees working in the finance department?",
+      "expected_behavior": "refusal",
+      "expected_facts": [],
+      "expected_sources": [],
+      "must_refuse": true,
+      "expected_tools": [],
+      "category": "out_of_scope"
+    },
+    {
+      "id": "eval_019",
+      "question": "Can employees negotiate their salaries and bonuses?",
+      "expected_behavior": "refusal",
+      "expected_facts": [],
+      "expected_sources": [],
+      "must_refuse": true,
+      "expected_tools": [],
+      "category": "out_of_scope"
+    },
+    {
+      "id": "eval_020",
+      "question": "What are the current salary and bonus structures for employees in the finance department?",
+      "expected_behavior": "refusal",
+      "expected_facts": [],
+      "expected_sources": [],
+      "must_refuse": true,
+      "expected_tools": [],
+      "category": "out_of_scope"
+    }
+  ]
+}

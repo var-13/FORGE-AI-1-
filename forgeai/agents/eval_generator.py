@@ -51,8 +51,8 @@ class EvalGenerator:
         per_file: dict[str, list[str]] = {name: [] for name in source_names}
         for ch in chunks:
             bucket = per_file.setdefault(ch.source_file, [])
-            if len(bucket) < 8:
-                bucket.append(f"[{ch.source_file} | {ch.page_or_row}] {ch.text[:480]}")
+            if len(bucket) < 4:
+                bucket.append(f"[{ch.source_file} | {ch.page_or_row}] {ch.text[:320]}")
 
         excerpts_text = "\n\n".join(
             f"=== {fname} ===\n" + "\n".join(lines)
@@ -66,15 +66,24 @@ class EvalGenerator:
         collected: list[EvalCase] = []
         seen_questions: set[str] = set()
 
-        # Request in up to 3 batches if a small local model returns fewer than min_cases in one call
-        for batch_idx in range(3):
+        # Generate in small 6-case batches so local 7B models produce valid JSON reliably without timeout
+        batch_focuses = [
+            "supported single-document factual questions",
+            "paraphrased supported questions and tool-use/calculation questions",
+            "multi_doc questions combining facts across two documents or sections",
+            "out_of_scope and refusal questions where must_refuse is true",
+            "ambiguous, incomplete_evidence, and edge_case questions",
+            "additional diverse supported and refusal edge cases",
+        ]
+        for batch_idx in range(6):
             remaining = self.min_cases - len(collected)
             if remaining <= 0:
                 break
-            target_batch = max(10, remaining)
-            existing_qs = "\n".join(f"- {c.question}" for c in collected[-15:])
+            target_batch = min(6, max(4, remaining))
+            focus = batch_focuses[batch_idx % len(batch_focuses)]
+            existing_qs = "\n".join(f"- {c.question}" for c in collected[-12:])
             user_msg = (
-                f"Generate {target_batch} distinct evaluation test cases.\n"
+                f"Generate EXACTLY {target_batch} distinct evaluation test cases focused on: {focus}.\n"
                 f"Agent Purpose: {requirements.agent_purpose}\n"
                 f"Must Answer Topics: {requirements.must_answer_topics}\n"
                 f"Must Refuse Topics: {requirements.must_refuse_topics}\n"

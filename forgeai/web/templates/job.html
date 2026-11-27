@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Generation Monitor{% endblock %}
+{% block header_title %}Agent Generation Monitoring{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <h1 class="page-title">{{ project.name if project else "Generation Job" }}</h1>
+    <p class="page-subtitle">Job ID: <span class="mono">{{ job.id }}</span> · Live 9-stage pipeline execution</p>
+  </div>
+  <div id="job-header-actions" style="display:flex; gap:8px;">
+    <span id="job-status-badge" class="badge badge-blue">{{ job.status | upper }}</span>
+  </div>
+</div>
+
+<div id="job-error-banner" class="alert alert-red" style="display: {% if job.error %}block{% else %}none{% endif %};">
+  {{ job.error }}
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3 style="margin-top:0;">Pipeline Stages</h3>
+    <div class="stage-list" id="stage-list">
+      {% for st in job.stages %}
+      <div class="stage-item" data-stage="{{ st.key }}">
+        <div>
+          <div style="font-weight:600; font-size:13.5px;">{{ loop.index }}. {{ st.label }}</div>
+          <div class="stage-msg" style="font-size:12px; color:var(--text-muted);">{{ st.message or "Waiting..." }}</div>
+        </div>
+        <span class="badge badge-neutral stage-badge">{{ st.status }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Sanitized Execution Logs</h3>
+    <div class="log-box mono" id="job-logs">
+      {% for log in job.logs %}
+      <div>[{{ log.stage }}] ({{ log.status }}) {{ log.message }}</div>
+      {% endfor %}
+    </div>
+
+    <div id="job-complete-actions" style="margin-top:18px; display: {% if project and project.agent_id %}flex{% else %}none{% endif %}; gap:10px; flex-wrap:wrap;">
+      <a id="btn-open-chat" href="/chat/{{ project.agent_id if project and project.agent_id else '' }}" class="btn btn-primary">Open Agent Chat</a>
+      <a id="btn-open-eval" href="/evaluations?agent_id={{ project.agent_id if project and project.agent_id else '' }}" class="btn">Evaluation Center</a>
+      <a id="btn-open-report" href="/reports?agent_id={{ project.agent_id if project and project.agent_id else '' }}" class="btn">View Report</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const jobId = {{ job.id | tojson }};
+
+function statusBadgeClass(status) {
+  if (status === "completed") return "badge badge-green";
+  if (status === "running") return "badge badge-blue";
+  if (status === "failed" || status === "halted") return "badge badge-red";
+  return "badge badge-neutral";
+}
+
+function renderJobState(payload) {
+  const job = payload.job;
+  const badge = document.getElementById("job-status-badge");
+  badge.className = statusBadgeClass(job.status);
+  badge.textContent = job.status.toUpperCase();
+
+  for (const st of job.stages || []) {
+    const row = document.querySelector(`.stage-item[data-stage="${st.key}"]`);
+    if (!row) continue;
+    row.querySelector(".stage-msg").textContent = st.message || (st.status === "pending" ? "Waiting..." : "");
+    const sb = row.querySelector(".stage-badge");
+    sb.className = `${statusBadgeClass(st.status)} stage-badge`;
+    sb.textContent = st.status;
+  }
+
+  const logBox = document.getElementById("job-logs");
+  logBox.innerHTML = (job.logs || []).map(l =>
+    `<div><span style="color:var(--text-muted);">[${ForgeUI.escapeHtml(l.stage)}]</span> (${ForgeUI.escapeHtml(l.status)}) ${ForgeUI.escapeHtml(l.message)}</div>`
+  ).join("");
+  logBox.scrollTop = logBox.scrollHeight;
+
+  if (job.error) {
+    const errEl = document.getElementById("job-error-banner");
+    errEl.style.display = "block";
+    errEl.textContent = job.error;
+  }
+
+  if (job.status === "completed" && payload.agent_id) {
+    const actions = document.getElementById("job-complete-actions");
+    actions.style.display = "flex";
+    document.getElementById("btn-open-chat").href = `/chat/${payload.agent_id}`;
+    document.getElementById("btn-open-eval").href = `/evaluations?agent_id=${payload.agent_id}`;
+    document.getElementById("btn-open-report").href = `/reports?agent_id=${payload.agent_id}`;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const evtSource = new EventSource(`/api/jobs/${jobId}/events`);
+  evtSource.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    renderJobState(data);
+    if (["completed", "failed", "halted"].includes(data.job.status)) {
+      evtSource.close();
+    }
+  };
+  evtSource.onerror = () => {
+    evtSource.close();
+  };
+});
+</script>
+{% endblock %}

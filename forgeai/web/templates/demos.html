@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Demonstrations{% endblock %}
+{% block header_title %}Demonstrations{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <h1 class="page-title">Ready-to-Run Demonstrations</h1>
+    <p class="page-subtitle">Run ForgeAI end-to-end on two contrasting synthetic datasets directly from the browser.</p>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  {% for demo in demos %}
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+      <div>
+        <span class="badge badge-blue">{{ demo.run_id }}</span>
+        <h2 style="margin:8px 0 4px;">{{ demo.title }}</h2>
+      </div>
+      {% if demo.agent and demo.agent.latest_score is not none %}
+      <span class="badge {% if demo.agent.latest_score >= 0.8 %}badge-green{% else %}badge-amber{% endif %}">
+        {{ "%.1f"|format(demo.agent.latest_score * 100) }}% ({{ demo.agent.eval_count }} cases)
+      </span>
+      {% else %}
+      <span class="badge badge-neutral">Not run yet</span>
+      {% endif %}
+    </div>
+
+    <p style="font-size:13.5px; color:var(--text-muted);">{{ demo.description }}</p>
+
+    <div class="field-group">
+      <div class="stat-label">Brief</div>
+      <div style="font-size:13px; background:var(--bg); border:1px solid var(--border); padding:10px; border-radius:7px; margin-top:4px;">
+        {{ demo.brief }}
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="stat-label">Source Documents</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+        {% for doc in demo.documents %}
+        <span class="badge badge-neutral mono">{{ doc }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if demo.agent %}
+    <div class="field-group">
+      <div class="stat-label">Generated Agent</div>
+      <div style="font-size:13px; margin-top:4px;">
+        <strong>{{ demo.agent.agent_name }}</strong> (v{{ demo.agent.version }}) · Tools:
+        <span class="mono">{{ (demo.agent.tool_permissions | join(", ")) if demo.agent.tool_permissions else "none" }}</span>
+      </div>
+    </div>
+    {% endif %}
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+      {% if demo.agent %}
+      <a href="/chat/{{ demo.agent.agent_id }}" class="btn btn-primary btn-sm">Open Chat</a>
+      <a href="/evaluations?agent_id={{ demo.agent.agent_id }}" class="btn btn-sm">Evaluation Results</a>
+      <a href="/reports?agent_id={{ demo.agent.agent_id }}" class="btn btn-sm">Reports</a>
+      {% endif %}
+      <button type="button" class="btn btn-sm {% if not demo.agent %}btn-primary{% endif %}" onclick="launchDemo('{{ demo.key }}', this)">
+        {% if demo.agent %}Re-run Demo{% else %}Run Demo in Browser{% endif %}
+      </button>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function launchDemo(demoKey, btn) {
+  btn.disabled = true;
+  btn.textContent = "Starting pipeline...";
+  try {
+    const res = await ForgeUI.apiJson(`/api/demos/${demoKey}/run`, { method: "POST" });
+    window.location.href = `/jobs/${res.job.id}`;
+  } catch (err) {
+    ForgeUI.toast(err.message, "error");
+    btn.disabled = false;
+    btn.textContent = "Run Demo in Browser";
+  }
+}
+</script>
+{% endblock %}

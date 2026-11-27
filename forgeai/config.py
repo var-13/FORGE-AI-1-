@@ -22,7 +22,7 @@ class ProviderConfig(BaseModel):
     judge_model: str = "qwen2.5:7b"
     temperature: float = 0.2
     judge_temperature: float = 0.0
-    timeout_seconds: int = 120
+    timeout_seconds: int = 420
     max_retries: int = 2
 
 

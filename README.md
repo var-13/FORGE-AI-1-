@@ -117,6 +117,29 @@ Defaults live in `config/default.yaml` and can be overridden via environment var
 
 ---
 
+## Web Application (Browser UI)
+
+ForgeAI includes a full FastAPI + Jinja2 web interface integrated directly with the existing backend pipeline, SQLite persistence, and SSE real-time progress streaming:
+
+```bash
+# Start the web application (default: http://127.0.0.1:8000)
+.venv/bin/python -m forgeai.web
+# or convenience script:
+.venv/bin/python scripts/start_web.py
+```
+
+Open **http://127.0.0.1:8000** in your browser to access:
+- **Dashboard**: Overview metrics, model status, recent projects/agents/reports, and quick demo launchers.
+- **Create Agent**: 6-step interactive workflow (drag-and-drop uploads, brief definition, 1-by-1 Intake Interviewer chat, visual Groundability review, editable Human Approval checkpoint, and live 9-stage SSE generation monitor).
+- **My Agents**: View definitions, inspect evaluations, launch chat, download JSON, or delete agents.
+- **Evaluation Center**: Iteration improvement chart, Critic–Optimizer history, and per-case trace/evidence inspector.
+- **Generated Agent Chat**: Streaming chat interface with conversation history, source citation badges, expandable retrieved evidence, tool-execution indicators, and refusal alerts.
+- **Demonstrations**: Ready-to-run HR Policy Assistant and Ship-Spares Procurement Assistant.
+- **Reports**: Preview and download Requirements, Groundability, Agent Definition, Eval Dataset, Scorecards, Optimization History, and Final Reports (JSON, Markdown, PDF).
+- **Settings**: Configure provider, endpoints, models, masked server-side API key, thresholds, max iterations, and dark/light theme.
+
+---
+
 ## Running the CLI
 
 ```bash

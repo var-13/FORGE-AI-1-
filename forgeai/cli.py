@@ -102,13 +102,12 @@ def run(
 
     try:
         orchestrator = PipelineOrchestrator(cfg)
-        with console.status("[bold cyan]Running ForgeAI pipeline...[/bold cyan]") if mode == IntakeMode.UNATTENDED else _noop_ctx():
-            report, artifacts = orchestrator.run(
-                brief_path=brief,
-                docs_dir=docs,
-                mode=mode,
-                run_id=run_id,
-            )
+        report, artifacts = orchestrator.run(
+            brief_path=brief,
+            docs_dir=docs,
+            mode=mode,
+            run_id=run_id,
+        )
     except ModelUnavailableError as exc:
         console.print(Panel(f"[red]{exc}[/red]", title="Model Unavailable"))
         raise typer.Exit(code=2)

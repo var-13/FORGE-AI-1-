@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ settings.theme or 'dark' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}ForgeAI{% endblock %} — Build. Evaluate. Optimize. Deploy.</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-title">
+          <span class="brand-mark">F</span>
+          <span>ForgeAI</span>
+        </div>
+        <div class="brand-tagline">Build. Evaluate. Optimize. Deploy.</div>
+      </div>
+
+      <nav class="nav-list">
+        <a href="/" class="nav-item {% if active_nav == 'dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="/create" class="nav-item {% if active_nav == 'create' %}active{% endif %}">Create Agent</a>
+        <a href="/agents" class="nav-item {% if active_nav == 'agents' %}active{% endif %}">My Agents</a>
+        <a href="/evaluations" class="nav-item {% if active_nav == 'evaluations' %}active{% endif %}">Evaluation Center</a>
+        <a href="/demos" class="nav-item {% if active_nav == 'demos' %}active{% endif %}">Demonstrations</a>
+        <a href="/reports" class="nav-item {% if active_nav == 'reports' %}active{% endif %}">Reports</a>
+        <a href="/settings" class="nav-item {% if active_nav == 'settings' %}active{% endif %}">Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Provider: <span class="mono">{{ settings.provider }}</span></div>
+        <div>Model: <span class="mono">{{ settings.model }}</span></div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" onclick="ForgeUI.toggleSidebar()" aria-label="Toggle Menu">Menu</button>
+          <span style="font-weight: 600; font-size: 14px;">{% block header_title %}ForgeAI Platform{% endblock %}</span>
+        </div>
+        <div class="topbar-right">
+          <span id="model-status-badge" class="badge badge-neutral">Checking model...</span>
+          <button type="button" id="theme-toggle-btn" class="btn btn-sm" onclick="ForgeUI.toggleTheme()">Light Mode</button>
+          <a href="/create" class="btn btn-primary btn-sm">+ Create New Agent</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

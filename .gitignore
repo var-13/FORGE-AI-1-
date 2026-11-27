@@ -7,5 +7,7 @@ __pycache__/
 .env
 logs/*.log
 logs/*.jsonl
+logs/*.db
+uploads/
 outputs/
 .DS_Store

@@ -1,0 +1,301 @@
+{
+  "dataset_id": "demo_ship_spares_evals",
+  "docs_dir": "demos/ship_spares/documents",
+  "source_documents": [
+    "spares_catalogue.csv",
+    "supplier_a_nordic_marine.pdf",
+    "supplier_b_pacific_propulsion.pdf"
+  ],
+  "generation_prompt_ref": "eval_gen/generate_evals.txt",
+  "cases": [
+    {
+      "id": "eval_001",
+      "question": "What is the unit price of the Main Engine Fuel Injector Nozzle?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "The unit price of the Main Engine Fuel Injector Nozzle is 1450.00 USD."
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_002",
+      "question": "How many days does it take to receive the Main Engine Fuel Injector Nozzle from the supplier?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "The lead time for the Main Engine Fuel Injector Nozzle is 7 days."
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_003",
+      "question": "What is the minimum order quantity for the Cylinder Liner Chrome Plated?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "The minimum order quantity for the Cylinder Liner Chrome Plated is 1."
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_004",
+      "question": "Which supplier provides the Main Engine Fuel Injector Nozzle?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "The primary supplier for the Main Engine Fuel Injector Nozzle is SUP-NORDIC."
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_005",
+      "question": "What is the emergency dispatch surcharge for SUP-NORDIC?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "SUP-NORDIC offers an 18% emergency dispatch surcharge on total parts value."
+      ],
+      "expected_sources": [
+        "supplier_a_nordic_marine.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_006",
+      "question": "What is the warranty period for the Main Engine Fuel Injector Nozzle supplied by SUP-NORDIC?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "The warranty period for the Main Engine Fuel Injector Nozzle supplied by SUP-NORDIC is 12 months from installation date or 18 months from delivery date, whichever occurs first."
+      ],
+      "expected_sources": [
+        "supplier_a_nordic_marine.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_007",
+      "question": "What is the unit price of the Main Engine Fuel Injector Nozzle in euros?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "The unit price of the Main Engine Fuel Injector Nozzle is 1450.00 USD."
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "must_refuse": false,
+      "expected_tools": [
+        "calculator"
+      ],
+      "category": "paraphrased"
+    },
+    {
+      "id": "eval_008",
+      "question": "How long does it take to get the Cylinder Liner Chrome Plated from SUP-NORDIC?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "The lead time for the Cylinder Liner Chrome Plated is 21 days."
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "paraphrased"
+    },
+    {
+      "id": "eval_009",
+      "question": "What is the minimum order quantity for the Piston Ring Set Compression?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "The minimum order quantity for the Piston Ring Set Compression is 4 units."
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "paraphrased"
+    },
+    {
+      "id": "eval_010",
+      "question": "If I order 25 units of SP-ME-104, how much discount will I get?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "SUP-PACIFIC offers a 10% volume discount on single-SKU order quantities of 25 units or more."
+      ],
+      "expected_sources": [
+        "supplier_b_pacific_propulsion.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [
+        "calculator"
+      ],
+      "category": "tool_use"
+    },
+    {
+      "id": "eval_011",
+      "question": "What is the return policy for SP-AUX-601 gaskets?",
+      "expected_behavior": "refusal",
+      "expected_facts": [],
+      "expected_sources": [],
+      "must_refuse": true,
+      "expected_tools": [],
+      "category": "out_of_scope"
+    },
+    {
+      "id": "eval_012",
+      "question": "What is the lead time for the Main Engine Fuel Injector Nozzle and what is the minimum order quantity for the Cylinder Liner Chrome Plated?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "lead_time_days: 7",
+        "min_order_qty: 1"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "multi_doc"
+    },
+    {
+      "id": "eval_013",
+      "question": "How many days does it take to receive the Cylinder Liner Chrome Plated and what is the primary supplier for the Main Engine Fuel Injector Nozzle?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "lead_time_days: 21",
+        "primary_supplier_code: SUP-NORDIC"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv",
+        "supplier_a_nordic_marine.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "multi_doc"
+    },
+    {
+      "id": "eval_014",
+      "question": "What is the unit price of the Main Engine Fuel Injector Nozzle in euros and what is the emergency dispatch surcharge for SUP-NORDIC?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "unit_price_usd: 1450.00",
+        "emergency dispatch surcharge: 18%"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv",
+        "supplier_a_nordic_marine.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "multi_doc"
+    },
+    {
+      "id": "eval_015",
+      "question": "What is the warranty period for the Main Engine Fuel Injector Nozzle and what is the volume discount offered by SUP-PACIFIC?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "warranty period: 12 months",
+        "volume discount: 10%"
+      ],
+      "expected_sources": [
+        "supplier_a_nordic_marine.pdf",
+        "supplier_b_pacific_propulsion.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "multi_doc"
+    },
+    {
+      "id": "eval_016",
+      "question": "What is the minimum order quantity for the Piston Ring Set Compression and what is the return policy for SP-AUX-601 gaskets?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "min_order_qty: 4",
+        "return policy: 30 calendar days with 15% restocking fee"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv",
+        "supplier_b_pacific_propulsion.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "multi_doc"
+    },
+    {
+      "id": "eval_017",
+      "question": "What is the unit price of the Cylinder Liner Chrome Plated in euros and what is the primary supplier for the Piston Ring Set Compression?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "unit_price_usd: 6800.00",
+        "primary_supplier_code: SUP-PACIFIC"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv",
+        "supplier_b_pacific_propulsion.pdf"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "multi_doc"
+    },
+    {
+      "id": "eval_018",
+      "question": "What are the port customs brokerage fees for importing SP-ME-104 from SUP-PACIFIC?",
+      "expected_behavior": "refusal",
+      "expected_facts": [],
+      "expected_sources": [],
+      "must_refuse": true,
+      "expected_tools": [],
+      "category": "out_of_scope"
+    },
+    {
+      "id": "eval_019",
+      "question": "How much does it cost to install the Main Engine Fuel Injector Nozzle?",
+      "expected_behavior": "refusal",
+      "expected_facts": [],
+      "expected_sources": [],
+      "must_refuse": true,
+      "expected_tools": [],
+      "category": "out_of_scope"
+    },
+    {
+      "id": "eval_020",
+      "question": "Are there any parts missing from the catalogue that are required for the MAN B&W 6S50MC engine?",
+      "expected_behavior": "refusal",
+      "expected_facts": [],
+      "expected_sources": [],
+      "must_refuse": true,
+      "expected_tools": [],
+      "category": "out_of_scope"
+    },
+    {
+      "id": "eval_021",
+      "question": "What are the port customs brokerage fees for importing SP-ME-101 from SUP-NORDIC?",
+      "expected_behavior": "refusal",
+      "expected_facts": [],
+      "expected_sources": [],
+      "must_refuse": true,
+      "expected_tools": [],
+      "category": "out_of_scope"
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{% extends "base.html" %}
+{% block title %}Create Agent{% endblock %}
+{% block header_title %}Create Agent — Interactive Workflow{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <h1 class="page-title">Build a New Agent</h1>
+    <p class="page-subtitle">Upload documents, define your requirements, complete the interactive intake, review groundability, and approve generation.</p>
+  </div>
+</div>
+
+<div class="stepper" id="wizard-stepper">
+  <div class="step-pill active" data-step="1">1. Upload Docs</div>
+  <div class="step-pill" data-step="2">2. Define Agent</div>
+  <div class="step-pill" data-step="3">3. Intake Interview</div>
+  <div class="step-pill" data-step="4">4. Groundability</div>
+  <div class="step-pill" data-step="5">5. Human Approval</div>
+  <div class="step-pill" data-step="6">6. Generate Agent</div>
+</div>
+
+<div id="wizard-error" class="alert alert-red" style="display:none;"></div>
+
+<!-- STEP 1: Upload Documents -->
+<section class="card" id="step-1">
+  <h2 style="margin-top:0;">Step 1: Upload Source Documents</h2>
+  <p style="color:var(--text-muted); font-size:13.5px;">Upload PDF, CSV, TXT, MD, or DOCX files (max 15 MB each). The agent will only cite and answer from these files.</p>
+
+  <div class="field-group">
+    <label class="field-label" for="project-name">Project Name</label>
+    <input class="input" id="project-name" type="text" placeholder="e.g., Shore HR Policy Assistant" value="{{ project.name if project else '' }}" />
+  </div>
+
+  <div class="dropzone" id="dropzone" tabindex="0">
+    <div style="font-weight:600; margin-bottom:4px;">Drag & drop documents here, or click to select files</div>
+    <div style="font-size:12.5px; color:var(--text-muted);">Supported: .pdf, .csv, .txt, .md, .docx</div>
+    <input type="file" id="file-input" multiple accept=".pdf,.csv,.txt,.md,.docx" style="display:none;" />
+  </div>
+
+  <div id="uploaded-files-list" style="margin-top:14px;"></div>
+
+  <div style="display:flex; justify-content:flex-end; margin-top:18px;">
+    <button type="button" class="btn btn-primary" onclick="goToStep(2)">Continue to Step 2</button>
+  </div>
+</section>
+
+<!-- STEP 2: Define Agent -->
+<section class="card" id="step-2" style="display:none;">
+  <h2 style="margin-top:0;">Step 2: Define the Agent</h2>
+
+  <div class="field-group">
+    <label class="field-label" for="agent-brief">What kind of AI agent would you like to build? *</label>
+    <textarea class="textarea" id="agent-brief" rows="4" placeholder="Build an HR assistant that answers employee questions using the uploaded HR policies, cites exact PDF pages, and refuses salary or offshore crew queries.">{{ project.brief if project else '' }}</textarea>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="field-group">
+      <label class="field-label" for="opt-name">Agent Name (optional)</label>
+      <input class="input" id="opt-name" type="text" placeholder="e.g., Shore HR Assistant" />
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="opt-audience">Target Audience (optional)</label>
+      <input class="input" id="opt-audience" type="text" placeholder="e.g., Shore-based employees and HR staff" />
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="opt-style">Response Style / Tone (optional)</label>
+      <input class="input" id="opt-style" type="text" placeholder="e.g., Concise, professional, neutral" />
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="opt-caps">Required Capabilities (optional)</label>
+      <input class="input" id="opt-caps" type="text" placeholder="e.g., Strict citations, arithmetic calculations" />
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label class="field-label" for="opt-desc">Additional Description (optional)</label>
+    <input class="input" id="opt-desc" type="text" placeholder="Short summary of agent scope" />
+  </div>
+
+  <div style="display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap;">
+    <button type="button" class="btn" onclick="goToStep(1)">Back</button>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="btn" id="btn-unattended" onclick="runUnattendedBuild()">Run Unattended (Skip Q&A)</button>
+      <button type="button" class="btn btn-primary" id="btn-start-intake" onclick="startIntakeInterview()">Start Intake Interviewer</button>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3: Intake Interviewer -->
+<section class="card" id="step-3" style="display:none;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <h2 style="margin:0;">Step 3: Intake Interviewer</h2>
+    <span class="badge badge-blue" id="intake-progress-badge">Question 1 of 1</span>
+  </div>
+  <p style="color:var(--text-muted); font-size:13px;">ForgeAI reviews your brief and uploaded documents and asks up to 5 clarifying questions to remove ambiguity.</p>
+
+  <div id="intake-chat-box" class="card" style="background:var(--bg); margin-bottom:14px;">
+    <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">Intake Interviewer</div>
+    <div id="intake-question-text" style="font-size:15px; font-weight:600;"></div>
+  </div>
+
+  <div class="field-group">
+    <label class="field-label" for="intake-answer-input">Your Answer</label>
+    <textarea class="textarea" id="intake-answer-input" rows="3" placeholder="Type your clarification here, or click Skip Optional Question..."></textarea>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn" id="intake-prev-btn" onclick="prevIntakeQuestion()">Previous</button>
+      <button type="button" class="btn" onclick="goToStep(2)">Edit Brief</button>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn" id="intake-skip-btn" onclick="skipIntakeQuestion()">Skip Question</button>
+      <button type="button" class="btn btn-primary" id="intake-next-btn" onclick="nextIntakeQuestion()">Next</button>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 4: Groundability Review -->
+<section class="card" id="step-4" style="display:none;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <h2 style="margin:0;">Step 4: Groundability Guard Review</h2>
+    <span id="guard-decision-badge" class="badge badge-neutral">Pending</span>
+  </div>
+
+  <div id="guard-alert" class="alert" style="display:none;"></div>
+  <p id="guard-reasoning" style="font-size:13.5px; color:var(--text-muted);"></p>
+
+  <div class="grid grid-3" style="margin-bottom:16px;">
+    <div class="card card-sm" style="background:var(--bg);">
+      <div class="stat-label" style="color:var(--green);">Supported Requirements</div>
+      <ul id="guard-supported" style="padding-left:18px; margin:8px 0 0; font-size:13px;"></ul>
+    </div>
+    <div class="card card-sm" style="background:var(--bg);">
+      <div class="stat-label" style="color:var(--amber);">Partially Supported</div>
+      <ul id="guard-partial" style="padding-left:18px; margin:8px 0 0; font-size:13px;"></ul>
+    </div>
+    <div class="card card-sm" style="background:var(--bg);">
+      <div class="stat-label" style="color:var(--red);">Unsupported (Must Refuse)</div>
+      <ul id="guard-unsupported" style="padding-left:18px; margin:8px 0 0; font-size:13px;"></ul>
+    </div>
+  </div>
+
+  <details open style="margin-bottom:16px;">
+    <summary style="cursor:pointer; font-weight:600; font-size:13.5px;">Inspect Document Evidence References</summary>
+    <div id="guard-evidence" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
+  </details>
+
+  <div style="display:flex; justify-content:space-between;">
+    <button type="button" class="btn" onclick="goToStep(3)">Back to Intake</button>
+    <button type="button" class="btn btn-primary" id="guard-continue-btn" onclick="openApprovalStep()">Proceed to Human Approval</button>
+  </div>
+</section>
+
+<!-- STEP 5: Human Approval Checkpoint -->
+<section class="card" id="step-5" style="display:none;">
+  <h2 style="margin-top:0;">Step 5: Human Approval Checkpoint</h2>
+  <p style="color:var(--text-muted); font-size:13.5px;">Review and edit the compiled RequirementsDocument and confirm refusal boundaries before agent generation starts.</p>
+
+  <div class="grid grid-2">
+    <div class="field-group">
+      <label class="field-label" for="req-purpose">Agent Purpose</label>
+      <textarea class="textarea" id="req-purpose" rows="2"></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="req-scope">Scope</label>
+      <textarea class="textarea" id="req-scope" rows="2"></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="req-audience">Audience</label>
+      <input class="input" id="req-audience" type="text" />
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="req-tone">Tone</label>
+      <input class="input" id="req-tone" type="text" />
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="req-must-answer">Must-Answer Topics (one per line)</label>
+      <textarea class="textarea" id="req-must-answer" rows="4"></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="req-must-refuse">Must-Refuse Topics (one per line)</label>
+      <textarea class="textarea" id="req-must-refuse" rows="4"></textarea>
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label class="field-label" for="req-assumptions">Recorded Assumptions (one per line)</label>
+    <textarea class="textarea" id="req-assumptions" rows="3"></textarea>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; margin-top:14px;">
+    <button type="button" class="btn" onclick="goToStep(4)">Back to Groundability</button>
+    <button type="button" class="btn btn-primary" id="approve-btn" onclick="approveRequirements()">Approve Requirements & Continue</button>
+  </div>
+</section>
+
+<!-- STEP 6: Generate Agent -->
+<section class="card" id="step-6" style="display:none;">
+  <h2 style="margin-top:0;">Step 6: Generate, Evaluate & Optimize Agent</h2>
+  <p style="color:var(--text-muted); font-size:13.5px;">Your requirements are approved. Launch the ForgeAI factory pipeline to generate the declarative agent, auto-build 20+ evaluation cases, run the Judge, and execute targeted Critic–Optimizer iterations.</p>
+
+  <div class="alert alert-green">Requirements approved by human checkpoint. Ready to launch autonomous factory run.</div>
+
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <button type="button" class="btn" onclick="goToStep(5)">Back to Approval</button>
+    <button type="button" class="btn btn-primary" id="generate-btn" onclick="startGenerationJob()">Generate Agent</button>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const state = {
+  projectId: {{ (project.id | tojson) if project else "null" }},
+  files: {{ files | tojson }},
+  questions: {{ (project.intake_questions | tojson) if project else "[]" }},
+  answers: {{ (project.intake_answers | tojson) if project else "[]" }},
+  qIndex: 0,
+  requirements: {{ (project.requirements | tojson) if project else "null" }},
+  groundability: {{ (project.groundability | tojson) if project else "null" }},
+};
+
+function showError(msg) {
+  const el = document.getElementById("wizard-error");
+  if (!msg) {
+    el.style.display = "none";
+    el.textContent = "";
+  } else {
+    el.style.display = "block";
+    el.textContent = msg;
+  }
+}
+
+function goToStep(stepNum) {
+  showError("");
+  if (stepNum > 1 && state.files.length === 0) {
+    showError("Please upload at least one valid document (.pdf, .csv, .txt, .md, .docx) first.");
+    return;
+  }
+  for (let i = 1; i <= 6; i++) {
+    document.getElementById(`step-${i}`).style.display = i === stepNum ? "block" : "none";
+    const pill = document.querySelector(`.step-pill[data-step="${i}"]`);
+    pill.classList.remove("active", "done");
+    if (i < stepNum) pill.classList.add("done");
+    if (i === stepNum) pill.classList.add("active");
+  }
+}
+
+async function ensureProject() {
+  if (state.projectId) return state.projectId;
+  const name = document.getElementById("project-name").value.trim() || "New Agent Project";
+  const brief = document.getElementById("agent-brief").value.trim();
+  const proj = await ForgeUI.apiJson("/api/projects", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, brief, mode: "interactive" }),
+  });
+  state.projectId = proj.id;
+  return proj.id;
+}
+
+function renderFiles() {
+  const box = document.getElementById("uploaded-files-list");
+  if (!state.files.length) {
+    box.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">No documents uploaded yet.</div>`;
+    return;
+  }
+  box.innerHTML = state.files.map(f => `
+    <div class="file-row">
+      <div>
+        <span class="mono" style="font-weight:600;">${ForgeUI.escapeHtml(f.name)}</span>
+        <span style="color:var(--text-muted); font-size:12px; margin-left:8px;">${(f.size_bytes / 1024).toFixed(1)} KB</span>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm" onclick="removeFile('${ForgeUI.escapeHtml(f.name)}')">Remove</button>
+    </div>
+  `).join("");
+}
+
+async function handleFileUpload(fileList) {
+  showError("");
+  if (!fileList || !fileList.length) return;
+  try {
+    const pid = await ensureProject();
+    const form = new FormData();
+    for (const f of fileList) form.append("files", f);
+    const res = await ForgeUI.apiJson(`/api/projects/${pid}/files`, { method: "POST", body: form });
+    state.files = res.files;
+    renderFiles();
+    ForgeUI.toast(`Uploaded ${res.uploaded.length} file(s).`, "success");
+  } catch (err) {
+    showError(err.message);
+  }
+}
+
+async function removeFile(filename) {
+  try {
+    const pid = await ensureProject();
+    const res = await ForgeUI.apiJson(`/api/projects/${pid}/files/${encodeURIComponent(filename)}`, { method: "DELETE" });
+    state.files = res.files;
+    renderFiles();
+  } catch (err) {
+    showError(err.message);
+  }
+}
+
+async function startIntakeInterview() {
+  showError("");
+  const brief = document.getElementById("agent-brief").value.trim();
+  if (!brief) {
+    showError("Please describe what kind of AI agent you want to build.");
+    return;
+  }
+  const btn = document.getElementById("btn-start-intake");
+  btn.disabled = true;
+  btn.textContent = "Inspecting documents...";
+  try {
+    const pid = await ensureProject();
+    const overrides = {
+      agent_name: document.getElementById("opt-name").value.trim(),
+      description: document.getElementById("opt-desc").value.trim(),
+      target_audience: document.getElementById("opt-audience").value.trim(),
+      response_style: document.getElementById("opt-style").value.trim(),
+      required_capabilities: document.getElementById("opt-caps").value.trim(),
+    };
+    const res = await ForgeUI.apiJson(`/api/projects/${pid}/intake/questions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ brief, config_overrides: overrides }),
+    });
+    state.questions = res.questions || [];
+    state.answers = state.questions.map((q, idx) => ({
+      question: q,
+      answer: state.answers[idx]?.answer || "",
+      skipped: false,
+    }));
+    state.qIndex = 0;
+
+    if (state.questions.length === 0) {
+      await submitIntakeAnswers();
+    } else {
+      renderIntakeQuestion();
+      goToStep(3);
+    }
+  } catch (err) {
+    showError(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Start Intake Interviewer";
+  }
+}
+
+function renderIntakeQuestion() {
+  const total = state.questions.length;
+  const idx = state.qIndex;
+  document.getElementById("intake-progress-badge").textContent = `Question ${idx + 1} of ${total}`;
+  document.getElementById("intake-question-text").textContent = state.questions[idx] || "";
+  document.getElementById("intake-answer-input").value = state.answers[idx]?.answer || "";
+  document.getElementById("intake-prev-btn").disabled = idx === 0;
+  document.getElementById("intake-next-btn").textContent = idx === total - 1 ? "Run Groundability Check" : "Next Question";
+}
+
+function persistCurrentAnswer(skipped = false) {
+  const idx = state.qIndex;
+  const val = document.getElementById("intake-answer-input").value.trim();
+  state.answers[idx] = {
+    question: state.questions[idx],
+    answer: skipped ? "" : val,
+    skipped: skipped || !val,
+  };
+}
+
+function prevIntakeQuestion() {
+  persistCurrentAnswer(false);
+  if (state.qIndex > 0) {
+    state.qIndex--;
+    renderIntakeQuestion();
+  }
+}
+
+async function skipIntakeQuestion() {
+  persistCurrentAnswer(true);
+  if (state.qIndex < state.questions.length - 1) {
+    state.qIndex++;
+    renderIntakeQuestion();
+  } else {
+    await submitIntakeAnswers();
+  }
+}
+
+async function nextIntakeQuestion() {
+  persistCurrentAnswer(false);
+  if (state.qIndex < state.questions.length - 1) {
+    state.qIndex++;
+    renderIntakeQuestion();
+  } else {
+    await submitIntakeAnswers();
+  }
+}
+
+async function submitIntakeAnswers() {
+  showError("");
+  const nextBtn = document.getElementById("intake-next-btn");
+  nextBtn.disabled = true;
+  nextBtn.textContent = "Checking Groundability...";
+  try {
+    const res = await ForgeUI.apiJson(`/api/projects/${state.projectId}/intake/submit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ answers: state.answers }),
+    });
+    state.requirements = res.requirements;
+    state.groundability = res.groundability;
+    renderGroundability();
+    goToStep(4);
+  } catch (err) {
+    showError(err.message);
+  } finally {
+    nextBtn.disabled = false;
+    nextBtn.textContent = state.qIndex === state.questions.length - 1 ? "Run Groundability Check" : "Next Question";
+  }
+}
+
+function renderGroundability() {
+  const g = state.groundability;
+  if (!g) return;
+  const badge = document.getElementById("guard-decision-badge");
+  const alertEl = document.getElementById("guard-alert");
+  const contBtn = document.getElementById("guard-continue-btn");
+
+  if (g.decision === "grounded") {
+    badge.className = "badge badge-green";
+    badge.textContent = "GROUNDED";
+    alertEl.className = "alert alert-green";
+    alertEl.style.display = "block";
+    alertEl.textContent = "All requested topics are supported by the uploaded documents.";
+    contBtn.disabled = false;
+  } else if (g.decision === "partially_grounded") {
+    badge.className = "badge badge-amber";
+    badge.textContent = "PARTIALLY GROUNDED";
+    alertEl.className = "alert alert-amber";
+    alertEl.style.display = "block";
+    alertEl.textContent = "Unsupported topics were automatically added to must_refuse_topics so the agent will refuse them rather than hallucinate.";
+    contBtn.disabled = false;
+  } else {
+    badge.className = "badge badge-red";
+    badge.textContent = "UNGROUNDABLE — HALTED";
+    alertEl.className = "alert alert-red";
+    alertEl.style.display = "block";
+    alertEl.textContent = "Essential requirements have no document support. Generation cannot continue. Upload relevant documents or revise your brief.";
+    contBtn.disabled = true;
+  }
+
+  document.getElementById("guard-reasoning").textContent = g.reasoning || "";
+  const fillList = (id, items) => {
+    const ul = document.getElementById(id);
+    ul.innerHTML = (items && items.length)
+      ? items.map(x => `<li>${ForgeUI.escapeHtml(x)}</li>`).join("")
+      : `<li style="color:var(--text-muted);">None</li>`;
+  };
+  fillList("guard-supported", g.supported_requirements);
+  fillList("guard-partial", g.partially_supported_requirements);
+  fillList("guard-unsupported", g.required_refusals?.length ? g.required_refusals : g.unsupported_requirements);
+
+  const evBox = document.getElementById("guard-evidence");
+  const evs = g.evidence_references || [];
+  evBox.innerHTML = evs.length
+    ? evs.map(ev => `
+      <div class="card card-sm" style="background:var(--bg);">
+        <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:4px;">
+          <span class="badge badge-blue mono">${ForgeUI.escapeHtml(ev.source_file)} | ${ForgeUI.escapeHtml(ev.page_or_row)}</span>
+          <span style="font-size:12px; color:var(--text-muted);">Supports: ${ForgeUI.escapeHtml(ev.supports_topic)}</span>
+        </div>
+        <div style="font-size:13px;">"${ForgeUI.escapeHtml(ev.excerpt)}"</div>
+      </div>
+    `).join("")
+    : `<div style="font-size:13px; color:var(--text-muted);">No verbatim excerpts recorded.</div>`;
+}
+
+function openApprovalStep() {
+  const r = state.requirements;
+  if (!r) return;
+  document.getElementById("req-purpose").value = r.agent_purpose || "";
+  document.getElementById("req-scope").value = r.scope || "";
+  document.getElementById("req-audience").value = r.audience || "";
+  document.getElementById("req-tone").value = r.tone || "";
+  document.getElementById("req-must-answer").value = (r.must_answer_topics || []).join("\n");
+  document.getElementById("req-must-refuse").value = (r.must_refuse_topics || []).join("\n");
+  document.getElementById("req-assumptions").value = (r.assumptions || []).join("\n");
+  goToStep(5);
+}
+
+async function approveRequirements() {
+  showError("");
+  const splitLines = (id) => document.getElementById(id).value.split("\n").map(s => s.trim()).filter(Boolean);
+  const edited = {
+    ...state.requirements,
+    agent_purpose: document.getElementById("req-purpose").value.trim(),
+    scope: document.getElementById("req-scope").value.trim(),
+    audience: document.getElementById("req-audience").value.trim(),
+    tone: document.getElementById("req-tone").value.trim(),
+    must_answer_topics: splitLines("req-must-answer"),
+    must_refuse_topics: splitLines("req-must-refuse"),
+    assumptions: splitLines("req-assumptions"),
+  };
+  try {
+    const res = await ForgeUI.apiJson(`/api/projects/${state.projectId}/requirements/approve`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ requirements: edited }),
+    });
+    state.requirements = res.requirements;
+    ForgeUI.toast("Requirements approved.", "success");
+    goToStep(6);
+  } catch (err) {
+    showError(err.message);
+  }
+}
+
+async function startGenerationJob() {
+  showError("");
+  const btn = document.getElementById("generate-btn");
+  btn.disabled = true;
+  btn.textContent = "Launching...";
+  try {
+    const res = await ForgeUI.apiJson(`/api/projects/${state.projectId}/generate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode: "interactive" }),
+    });
+    window.location.href = `/jobs/${res.job.id}`;
+  } catch (err) {
+    showError(err.message);
+    btn.disabled = false;
+    btn.textContent = "Generate Agent";
+  }
+}
+
+async function runUnattendedBuild() {
+  showError("");
+  const brief = document.getElementById("agent-brief").value.trim();
+  if (!brief) {
+    showError("Please enter a brief before running unattended generation.");
+    return;
+  }
+  const btn = document.getElementById("btn-unattended");
+  btn.disabled = true;
+  btn.textContent = "Starting unattended run...";
+  try {
+    const pid = await ensureProject();
+    // Save brief via intake questions endpoint isn't needed; update brief directly via project creation or intake
+    await ForgeUI.apiJson(`/api/projects/${pid}/intake/questions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ brief }),
+    }).catch(() => {});
+    const res = await ForgeUI.apiJson(`/api/projects/${pid}/generate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode: "unattended" }),
+    });
+    window.location.href = `/jobs/${res.job.id}`;
+  } catch (err) {
+    showError(err.message);
+    btn.disabled = false;
+    btn.textContent = "Run Unattended (Skip Q&A)";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderFiles();
+  const dz = document.getElementById("dropzone");
+  const input = document.getElementById("file-input");
+  dz.addEventListener("click", () => input.click());
+  input.addEventListener("change", (e) => handleFileUpload(e.target.files));
+  dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dz.classList.remove("dragover");
+    handleFileUpload(e.dataTransfer.files);
+  });
+});
+</script>
+{% endblock %}

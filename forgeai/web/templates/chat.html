@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+{% block title %}Agent Chat{% endblock %}
+{% block header_title %}Generated Agent Chat{% endblock %}
+
+{% block content %}
+{% if active_agent %}
+<div class="chat-layout">
+  <aside class="card chat-sidebar">
+    <div>
+      <label class="field-label" for="chat-agent-select">Active Agent</label>
+      <select id="chat-agent-select" class="select" onchange="window.location.href='/chat/' + encodeURIComponent(this.value)">
+        {% for a in agents %}
+        <option value="{{ a.agent_id }}" {% if a.agent_id == active_agent.agent_id %}selected{% endif %}>
+          {{ a.agent_name }} (v{{ a.version }})
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div style="font-size:12px; color:var(--text-muted);">
+      <div><strong>Sources:</strong> <span class="mono">{{ active_agent.knowledge_sources | join(", ") }}</span></div>
+      <div style="margin-top:4px;"><strong>Tools:</strong> <span class="mono">{{ (active_agent.tool_permissions | join(", ")) if active_agent.tool_permissions else "none" }}</span></div>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-sm" onclick="newConversation()">+ New Conversation</button>
+    <button type="button" class="btn btn-sm" onclick="clearCurrentConversation()">Clear Conversation</button>
+
+    <div style="border-top:1px solid var(--border); padding-top:8px;">
+      <div class="stat-label" style="margin-bottom:6px;">Conversations</div>
+      <div id="conv-list" style="display:flex; flex-direction:column; gap:6px;">
+        {% for c in conversations %}
+        <button type="button" class="btn btn-sm" style="justify-content:flex-start; text-align:left;" onclick="loadConversation('{{ c.id }}')">
+          {{ c.title }}
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+  </aside>
+
+  <section class="card chat-main" style="padding:0;">
+    <div style="padding:12px 16px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong style="font-size:15px;">{{ active_agent.agent_name }}</strong>
+        <span class="badge badge-blue" style="margin-left:8px;">v{{ active_agent.version }}</span>
+      </div>
+      <a href="/evaluations?agent_id={{ active_agent.agent_id }}" class="btn btn-sm">Evaluation</a>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <div style="color:var(--text-muted); font-size:13.5px; text-align:center; margin:auto;">
+        Ask a question grounded in <span class="mono">{{ active_agent.knowledge_sources | join(", ") }}</span>, or test an out-of-scope question to verify refusal enforcement.
+      </div>
+    </div>
+
+    <form class="chat-composer" onsubmit="sendChatMessage(event)">
+      <textarea id="chat-input" class="textarea" rows="2" placeholder="Ask {{ active_agent.agent_name }}..." style="resize:none;"></textarea>
+      <button type="submit" id="chat-send-btn" class="btn btn-primary">Send</button>
+    </form>
+  </section>
+</div>
+{% else %}
+<div class="card">
+  <h3 style="margin-top:0;">No generated agents available to chat</h3>
+  <p style="color:var(--text-muted); font-size:13.5px;">Create a new agent or run a demonstration first.</p>
+  <a href="/create" class="btn btn-primary">Create New Agent</a>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if active_agent %}
+<script>
+const agentId = {{ active_agent.agent_id | tojson }};
+let currentConvId = {{ (conversations[0].id | tojson) if conversations else "null" }};
+
+function renderMessageElement(msg) {
+  const wrap = document.createElement("div");
+  wrap.className = `msg-bubble ${msg.role === "user" ? "msg-user" : "msg-assistant"}`;
+
+  if (msg.role === "user") {
+    wrap.textContent = msg.content;
+    return wrap;
+  }
+
+  let html = "";
+  if (msg.refused) {
+    html += `<div class="alert alert-amber" style="padding:6px 10px; margin-bottom:8px; font-size:12px;">Refusal Policy Enforced</div>`;
+  }
+  html += `<div class="msg-text">${ForgeUI.escapeHtml(msg.content)}</div>`;
+
+  if (msg.tool_calls && msg.tool_calls.length) {
+    html += `<div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">` +
+      msg.tool_calls.map(t => `<span class="badge ${t.success ? 'badge-green' : 'badge-red'} mono">Tool: ${ForgeUI.escapeHtml(t.tool_name)}</span>`).join("") +
+      `</div>`;
+  }
+
+  if (msg.citations && msg.citations.length) {
+    html += `<div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">` +
+      msg.citations.map(c => `<span class="badge badge-blue mono">${ForgeUI.escapeHtml(c)}</span>`).join("") +
+      `</div>`;
+  }
+
+  html += `<div style="margin-top:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+    <button type="button" class="btn btn-sm" onclick="copyText(this)">Copy</button>
+    ${msg.latency_ms ? `<span style="font-size:11.5px; color:var(--text-muted);">${msg.latency_ms} ms</span>` : ""}
+  </div>`;
+
+  if (msg.evidence && msg.evidence.length) {
+    html += `<details style="margin-top:8px; font-size:12.5px;">
+      <summary style="cursor:pointer; color:var(--text-muted);">Retrieved Evidence (${msg.evidence.length} chunks)</summary>
+      <div style="margin-top:6px; display:flex; flex-direction:column; gap:6px;">
+        ${msg.evidence.map(ev => `
+          <div style="padding:6px 8px; border:1px solid var(--border); border-radius:6px; background:var(--bg-elevated);">
+            <div class="mono" style="font-size:11.5px; color:var(--accent);">${ForgeUI.escapeHtml(ev.source_file)} | ${ForgeUI.escapeHtml(ev.page_or_row)}</div>
+            <div style="color:var(--text-muted); margin-top:2px;">${ForgeUI.escapeHtml(ev.excerpt)}</div>
+          </div>
+        `).join("")}
+      </div>
+    </details>`;
+  }
+
+  wrap.innerHTML = html;
+  wrap._rawContent = msg.content;
+  return wrap;
+}
+
+function copyText(btn) {
+  const bubble = btn.closest(".msg-bubble");
+  const text = bubble?._rawContent || bubble?.querySelector(".msg-text")?.textContent || "";
+  navigator.clipboard.writeText(text).then(() => ForgeUI.toast("Copied response.", "success"));
+}
+
+async function loadConversation(convId) {
+  currentConvId = convId;
+  const data = await ForgeUI.apiJson(`/api/conversations/${convId}/messages`);
+  const box = document.getElementById("chat-messages");
+  box.innerHTML = "";
+  if (!data.messages.length) {
+    box.innerHTML = `<div style="color:var(--text-muted); font-size:13.5px; text-align:center; margin:auto;">Conversation cleared. Ask a new question below.</div>`;
+    return;
+  }
+  data.messages.forEach(m => box.appendChild(renderMessageElement(m)));
+  box.scrollTop = box.scrollHeight;
+}
+
+async function newConversation() {
+  const res = await ForgeUI.apiJson(`/api/agents/${agentId}/conversations`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title: "New Conversation" }),
+  });
+  currentConvId = res.conversation.id;
+  document.getElementById("chat-messages").innerHTML = `<div style="color:var(--text-muted); font-size:13.5px; text-align:center; margin:auto;">Started a new conversation.</div>`;
+  const list = document.getElementById("conv-list");
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn btn-sm";
+  btn.style = "justify-content:flex-start; text-align:left;";
+  btn.textContent = res.conversation.title;
+  btn.onclick = () => loadConversation(res.conversation.id);
+  list.prepend(btn);
+}
+
+async function clearCurrentConversation() {
+  if (!currentConvId) {
+    document.getElementById("chat-messages").innerHTML = "";
+    return;
+  }
+  await ForgeUI.apiJson(`/api/conversations/${currentConvId}/clear`, { method: "POST" });
+  document.getElementById("chat-messages").innerHTML = `<div style="color:var(--text-muted); font-size:13.5px; text-align:center; margin:auto;">Conversation cleared.</div>`;
+}
+
+async function sendChatMessage(event) {
+  event.preventDefault();
+  const input = document.getElementById("chat-input");
+  const btn = document.getElementById("chat-send-btn");
+  const text = input.value.trim();
+  if (!text) return;
+
+  const box = document.getElementById("chat-messages");
+  if (box.children.length === 1 && !box.children[0].classList.contains("msg-bubble")) {
+    box.innerHTML = "";
+  }
+  box.appendChild(renderMessageElement({ role: "user", content: text }));
+
+  const pendingBubble = document.createElement("div");
+  pendingBubble.className = "msg-bubble msg-assistant";
+  pendingBubble.innerHTML = `<span style="color:var(--text-muted);">Thinking & retrieving evidence...</span>`;
+  box.appendChild(pendingBubble);
+  box.scrollTop = box.scrollHeight;
+
+  input.value = "";
+  btn.disabled = true;
+
+  try {
+    const resp = await fetch(`/api/agents/${agentId}/chat/stream`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text, conversation_id: currentConvId }),
+    });
+    if (!resp.ok) {
+      const errData = await resp.json().catch(() => ({}));
+      throw new Error(errData.detail || `Chat error (${resp.status})`);
+    }
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let streamed = "";
+    pendingBubble.textContent = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const parts = buffer.split("\n\n");
+      buffer = parts.pop() || "";
+      for (const chunk of parts) {
+        if (!chunk.startsWith("data: ")) continue;
+        const msg = JSON.parse(chunk.slice(6));
+        if (msg.type === "token") {
+          streamed += msg.content;
+          pendingBubble.textContent = streamed;
+          box.scrollTop = box.scrollHeight;
+        } else if (msg.type === "done") {
+          currentConvId = msg.payload.conversation_id;
+          const finalEl = renderMessageElement(msg.payload.assistant_message);
+          pendingBubble.replaceWith(finalEl);
+          box.scrollTop = box.scrollHeight;
+        }
+      }
+    }
+  } catch (err) {
+    pendingBubble.innerHTML = `<div class="alert alert-red" style="margin:0;">${ForgeUI.escapeHtml(err.message)}</div>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (currentConvId) loadConversation(currentConvId);
+  const ta = document.getElementById("chat-input");
+  ta?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendChatMessage(e);
+    }
+  });
+});
+</script>
+{% endif %}
+{% endblock %}

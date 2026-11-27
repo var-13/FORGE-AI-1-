@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block header_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <h1 class="page-title">Welcome to ForgeAI</h1>
+    <p class="page-subtitle">Build grounded, evaluated, and iteratively optimized AI agents directly from your documents.</p>
+  </div>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <a href="/demos" class="btn">Explore Demonstrations</a>
+    <a href="/create" class="btn btn-primary">+ Create New Agent</a>
+  </div>
+</div>
+
+<div class="grid grid-4" style="margin-bottom: 20px;">
+  <div class="card card-sm">
+    <div class="stat-label">Total Agents Generated</div>
+    <div class="stat-value">{{ summary.total_agents }}</div>
+  </div>
+  <div class="card card-sm">
+    <div class="stat-label">Total Evaluations Completed</div>
+    <div class="stat-value">{{ summary.total_evaluations }}</div>
+  </div>
+  <div class="card card-sm">
+    <div class="stat-label">Average Evaluation Score</div>
+    <div class="stat-value">
+      {% if summary.avg_score is not none %}{{ "%.1f"|format(summary.avg_score * 100) }}%{% else %}—{% endif %}
+    </div>
+  </div>
+  <div class="card card-sm">
+    <div class="stat-label">System / Model Status</div>
+    <div style="margin-top: 10px;" id="dash-system-status">
+      <span class="badge badge-neutral">Checking runtime...</span>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-2" style="margin-bottom: 20px;">
+  {% for demo in demos %}
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+      <div>
+        <span class="badge badge-blue">Demonstration</span>
+        <h3 style="margin: 8px 0 4px;">{{ demo.title }}</h3>
+      </div>
+      {% if demo.agent and demo.agent.latest_score is not none %}
+      <span class="badge badge-green">{{ "%.1f"|format(demo.agent.latest_score * 100) }}% Pass</span>
+      {% else %}
+      <span class="badge badge-neutral">Not run yet</span>
+      {% endif %}
+    </div>
+    <p style="color: var(--text-muted); font-size: 13.5px;">{{ demo.description }}</p>
+    <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+      Documents: <span class="mono">{{ demo.documents | join(", ") }}</span>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      {% if demo.agent %}
+      <a href="/chat/{{ demo.agent.agent_id }}" class="btn btn-primary btn-sm">Open Chat</a>
+      <a href="/evaluations?agent_id={{ demo.agent.agent_id }}" class="btn btn-sm">Evaluation</a>
+      {% endif %}
+      <button type="button" class="btn btn-sm" onclick="runDemoFromDash('{{ demo.key }}', this)">
+        {% if demo.agent %}Re-run Demo{% else %}Run Demo{% endif %}
+      </button>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="grid grid-3">
+  <div class="card">
+    <h3 style="margin-top:0;">Recent Projects</h3>
+    {% if summary.recent_projects %}
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      {% for p in summary.recent_projects %}
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px;">
+        <div>
+          <div style="font-weight:600; font-size:13.5px;">{{ p.name }}</div>
+          <div style="font-size:12px; color:var(--text-muted);">{{ p.mode }} · {{ p.status }}</div>
+        </div>
+        {% if p.latest_job_id %}
+        <a href="/jobs/{{ p.latest_job_id }}" class="btn btn-sm">Monitor</a>
+        {% else %}
+        <a href="/create?project_id={{ p.id }}" class="btn btn-sm">Resume</a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p style="color:var(--text-muted); font-size:13px;">No projects yet. Click <strong>Create New Agent</strong> to start.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Recent Agent Generations</h3>
+    {% if summary.recent_agents %}
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      {% for a in summary.recent_agents %}
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px;">
+        <div>
+          <div style="font-weight:600; font-size:13.5px;">{{ a.agent_name }}</div>
+          <div style="font-size:12px; color:var(--text-muted);">
+            v{{ a.version }} ·
+            {% if a.latest_score is not none %}{{ "%.1f"|format(a.latest_score * 100) }}%{% else %}unscored{% endif %}
+          </div>
+        </div>
+        <a href="/chat/{{ a.agent_id }}" class="btn btn-sm">Chat</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p style="color:var(--text-muted); font-size:13px;">No generated agents yet.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Recent Evaluation Reports</h3>
+    {% if summary.recent_reports %}
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      {% for r in summary.recent_reports %}
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px;">
+        <div>
+          <div style="font-weight:600; font-size:13.5px;">{{ r.agent_name }}</div>
+          <div style="font-size:12px; color:var(--text-muted);">{{ r.eval_count }} cases · {{ r.run_id }}</div>
+        </div>
+        <a href="/reports?agent_id={{ r.agent_id }}" class="btn btn-sm">View</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p style="color:var(--text-muted); font-size:13px;">No evaluation reports generated yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const el = document.getElementById("dash-system-status");
+  try {
+    const st = await ForgeUI.apiJson("/api/status");
+    if (st.ready) {
+      el.innerHTML = `<span class="badge badge-green">Ready (${ForgeUI.escapeHtml(st.generator.provider)}: ${ForgeUI.escapeHtml(st.generator.model)})</span>`;
+    } else {
+      el.innerHTML = `<span class="badge badge-red">Unavailable</span><div style="font-size:11.5px; color:var(--text-muted); margin-top:6px;">${ForgeUI.escapeHtml(st.generator.message)}</div>`;
+    }
+  } catch (e) {
+    el.innerHTML = `<span class="badge badge-amber">Check Settings</span>`;
+  }
+});
+
+async function runDemoFromDash(demoKey, btn) {
+  btn.disabled = true;
+  btn.textContent = "Starting...";
+  try {
+    const res = await ForgeUI.apiJson(`/api/demos/${demoKey}/run`, { method: "POST" });
+    window.location.href = `/jobs/${res.job.id}`;
+  } catch (err) {
+    ForgeUI.toast(err.message, "error");
+    btn.disabled = false;
+    btn.textContent = "Run Demo";
+  }
+}
+</script>
+{% endblock %}

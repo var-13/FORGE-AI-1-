@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block header_title %}Reports & Artifact Downloads{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <h1 class="page-title">Reports & Export Center</h1>
+    <p class="page-subtitle">Inspect and download RequirementsDocument, GroundabilityReport, AgentDefinition, EvalDataset, Scorecards, Optimization History, and Honest Quality Reports.</p>
+  </div>
+  {% if agents %}
+  <div style="min-width:260px;">
+    <select class="select" onchange="window.location.href='/reports?agent_id=' + encodeURIComponent(this.value)">
+      {% for a in agents %}
+      <option value="{{ a.agent_id }}" {% if a.agent_id == selected_id %}selected{% endif %}>
+        {{ a.agent_name }} ({{ a.run_id }})
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+</div>
+
+{% if selected_agent %}
+<div class="card" style="margin-bottom:18px;">
+  <h3 style="margin-top:0;">Downloadable Artifacts — {{ selected_agent.agent_name }}</h3>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <a href="/api/reports/{{ selected_agent.agent_id }}/download/final_report_md" class="btn btn-primary btn-sm">Final Report (Markdown)</a>
+    <a href="/api/reports/{{ selected_agent.agent_id }}/download/final_report_pdf" class="btn btn-primary btn-sm">Final Report (PDF)</a>
+    <a href="/api/reports/{{ selected_agent.agent_id }}/download/final_report_json" class="btn btn-sm">Final Report (JSON)</a>
+    <a href="/api/reports/{{ selected_agent.agent_id }}/download/requirements" class="btn btn-sm">RequirementsDocument</a>
+    <a href="/api/reports/{{ selected_agent.agent_id }}/download/groundability" class="btn btn-sm">GroundabilityReport</a>
+    <a href="/api/reports/{{ selected_agent.agent_id }}/download/agent_definition" class="btn btn-sm">Agent Definition</a>
+    <a href="/api/reports/{{ selected_agent.agent_id }}/download/eval_dataset" class="btn btn-sm">Eval Dataset</a>
+    <a href="/api/reports/{{ selected_agent.agent_id }}/download/scorecards" class="btn btn-sm">Scorecards</a>
+    <a href="/api/reports/{{ selected_agent.agent_id }}/download/optimization_history" class="btn btn-sm">Optimization History</a>
+  </div>
+</div>
+
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <h3 style="margin:0;">Artifact Preview</h3>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-sm" onclick="previewArtifact('final_report_md')">Report MD</button>
+      <button type="button" class="btn btn-sm" onclick="previewArtifact('requirements')">Requirements JSON</button>
+      <button type="button" class="btn btn-sm" onclick="previewArtifact('groundability')">Groundability JSON</button>
+      <button type="button" class="btn btn-sm" onclick="previewArtifact('scorecards')">Scorecards JSON</button>
+    </div>
+  </div>
+  <pre class="log-box mono" id="report-preview" style="max-height:60vh; white-space:pre-wrap;">{{ md_preview or "No Markdown report preview available." }}</pre>
+</div>
+{% else %}
+<div class="card">
+  <h3 style="margin-top:0;">No reports available yet</h3>
+  <p style="color:var(--text-muted); font-size:13.5px;">Run a build or demonstration to inspect and export honest evaluation reports.</p>
+  <a href="/demos" class="btn btn-primary">Run a Demonstration</a>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if selected_agent %}
+<script>
+const reportAgentId = {{ selected_agent.agent_id | tojson }};
+async function previewArtifact(kind) {
+  try {
+    const res = await ForgeUI.apiJson(`/api/reports/${reportAgentId}/preview/${kind}`);
+    document.getElementById("report-preview").textContent = res.content;
+  } catch (err) {
+    ForgeUI.toast(err.message, "error");
+  }
+}
+</script>
+{% endif %}
+{% endblock %}

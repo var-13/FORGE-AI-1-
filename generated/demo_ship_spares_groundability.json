@@ -1,0 +1,46 @@
+{
+  "decision": "grounded",
+  "can_proceed": true,
+  "supported_requirements": [
+    "part numbers",
+    "unit prices",
+    "stock availability",
+    "lead times",
+    "supplier payment terms",
+    "Incoterms",
+    "warranty",
+    "volume discounts",
+    "return policies"
+  ],
+  "partially_supported_requirements": [],
+  "unsupported_requirements": [],
+  "ambiguous_requirements": [],
+  "required_refusals": [],
+  "evidence_references": [
+    {
+      "source_file": "spares_catalogue.csv",
+      "page_or_row": "row 1",
+      "excerpt": "part_number: SP-ME-101 | unit_price_usd: 1450.00",
+      "supports_topic": "part numbers and unit prices"
+    },
+    {
+      "source_file": "spares_catalogue.csv",
+      "page_or_row": "row 18",
+      "excerpt": "part_number: SP-VL-802 | unit_price_usd: 1120.00 | stock_qty: 0 | lead_time_days: 15",
+      "supports_topic": "part numbers, unit prices, stock availability, and lead times"
+    },
+    {
+      "source_file": "supplier_a_nordic_marine.pdf",
+      "page_or_row": "page 2",
+      "excerpt": "All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first.",
+      "supports_topic": "warranty"
+    },
+    {
+      "source_file": "supplier_a_nordic_marine.pdf",
+      "page_or_row": "page 1",
+      "excerpt": "Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic",
+      "supports_topic": "supplier payment terms and Incoterms"
+    }
+  ],
+  "reasoning": "The provided documents clearly support the requested capabilities, including part numbers, unit prices, stock availability, lead times, warranty, and payment terms. There is no evidence for port customs brokerage fees, installation labor, or parts missing from the catalogue, but these are correctly refused."
+}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}My Agents{% endblock %}
+{% block header_title %}My Agents{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <h1 class="page-title">Generated Agents</h1>
+    <p class="page-subtitle">Manage, inspect, chat with, download, or delete declarative agents created by ForgeAI.</p>
+  </div>
+  <a href="/create" class="btn btn-primary">+ Create New Agent</a>
+</div>
+
+{% if agents %}
+<div class="grid grid-2">
+  {% for a in agents %}
+  <div class="card" id="agent-card-{{ a.agent_id }}">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+      <div>
+        <h3 style="margin:0 0 4px;">{{ a.agent_name }}</h3>
+        <div style="font-size:12px; color:var(--text-muted);" class="mono">{{ a.agent_id }} · v{{ a.version }}</div>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        {% if a.latest_score is not none %}
+        <span class="badge {% if a.latest_score >= 0.8 %}badge-green{% else %}badge-amber{% endif %}">
+          {{ "%.1f"|format(a.latest_score * 100) }}%
+        </span>
+        {% endif %}
+        <span class="badge badge-blue">{{ a.status }}</span>
+      </div>
+    </div>
+
+    <p style="font-size:13.5px; color:var(--text-muted); margin:10px 0;">{{ a.description }}</p>
+
+    <div style="font-size:12.5px; margin-bottom:6px;">
+      <strong>Knowledge Sources:</strong> <span class="mono">{{ a.knowledge_sources | join(", ") }}</span>
+    </div>
+    <div style="font-size:12.5px; margin-bottom:6px;">
+      <strong>Authorized Tools:</strong> <span class="mono">{{ (a.tool_permissions | join(", ")) if a.tool_permissions else "none" }}</span>
+    </div>
+    <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
+      Created: {{ a.created_at[:19] | replace("T", " ") }} UTC
+    </div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="/chat/{{ a.agent_id }}" class="btn btn-primary btn-sm">Chat</a>
+      <button type="button" class="btn btn-sm" onclick="viewDefinition('{{ a.agent_id }}')">View Definition</button>
+      <a href="/evaluations?agent_id={{ a.agent_id }}" class="btn btn-sm">View Evaluation</a>
+      <a href="/api/reports/{{ a.agent_id }}/download/agent_definition" class="btn btn-sm">Download JSON</a>
+      <button type="button" class="btn btn-danger btn-sm" onclick="confirmDelete('{{ a.agent_id }}', '{{ a.agent_name | escape }}')">Delete</button>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card">
+  <h3 style="margin-top:0;">No agents generated yet</h3>
+  <p style="color:var(--text-muted); font-size:13.5px;">Create a custom agent from your documents or run one of the ready-to-run demonstrations.</p>
+  <div style="display:flex; gap:10px;">
+    <a href="/create" class="btn btn-primary">Create Agent</a>
+    <a href="/demos" class="btn">View Demonstrations</a>
+  </div>
+</div>
+{% endif %}
+
+<!-- View Definition Modal -->
+<div class="modal-backdrop" id="def-modal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0;" id="def-modal-title">Agent Definition</h3>
+      <button type="button" class="btn btn-sm" onclick="closeModal('def-modal')">Close</button>
+    </div>
+    <pre class="log-box mono" id="def-modal-body" style="max-height:65vh;"></pre>
+  </div>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div class="modal-backdrop" id="del-modal">
+  <div class="modal-card" style="max-width:440px;">
+    <h3 style="margin-top:0;">Delete Agent?</h3>
+    <p style="font-size:13.5px; color:var(--text-muted);" id="del-modal-text"></p>
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button type="button" class="btn" onclick="closeModal('del-modal')">Cancel</button>
+      <button type="button" class="btn btn-danger" id="del-confirm-btn">Confirm Delete</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+async function viewDefinition(agentId) {
+  try {
+    const data = await ForgeUI.apiJson(`/api/agents/${agentId}`);
+    document.getElementById("def-modal-title").textContent = `${data.agent.agent_name} — Declarative JSON`;
+    document.getElementById("def-modal-body").textContent = JSON.stringify(data.definition, null, 2);
+    document.getElementById("def-modal").classList.add("open");
+  } catch (err) {
+    ForgeUI.toast(err.message, "error");
+  }
+}
+
+function confirmDelete(agentId, agentName) {
+  document.getElementById("del-modal-text").textContent = `This will delete "${agentName}" (${agentId}) and its chat history. This action cannot be undone.`;
+  const btn = document.getElementById("del-confirm-btn");
+  btn.onclick = async () => {
+    try {
+      await ForgeUI.apiJson(`/api/agents/${agentId}`, { method: "DELETE" });
+      closeModal("del-modal");
+      document.getElementById(`agent-card-${agentId}`)?.remove();
+      ForgeUI.toast("Agent deleted.", "success");
+    } catch (err) {
+      ForgeUI.toast(err.message, "error");
+    }
+  };
+  document.getElementById("del-modal").classList.add("open");
+}
+</script>
+{% endblock %}

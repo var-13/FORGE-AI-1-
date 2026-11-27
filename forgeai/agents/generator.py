@@ -99,9 +99,22 @@ class AgentGenerator:
         file_types = sorted({seg.file_type for seg in segments})
 
         system_prompt = load_prompt("generator/generate_agent.txt", self.prompts_dir)
+        compact_req = (
+            f"Purpose: {requirements.agent_purpose}\n"
+            f"Scope: {requirements.scope}\n"
+            f"Audience: {requirements.audience} | Tone: {requirements.tone}\n"
+            f"Must Answer: {requirements.must_answer_topics}\n"
+            f"Must Refuse: {requirements.must_refuse_topics}\n"
+            f"Requested Tools: {requirements.requested_tools}"
+        )
+        compact_guard = (
+            f"Decision: {groundability.decision.value}\n"
+            f"Supported: {groundability.supported_requirements}\n"
+            f"Required Refusals: {groundability.required_refusals}"
+        )
         user_msg = (
-            f"RequirementsDocument:\n{requirements.model_dump_json(indent=2)}\n\n"
-            f"GroundabilityReport:\n{groundability.model_dump_json(indent=2)}\n\n"
+            f"Requirements Summary:\n{compact_req}\n\n"
+            f"Groundability Summary:\n{compact_guard}\n\n"
             f"Document Inventory:\nFiles: {source_names}\nFile types: {file_types}\n\n"
             f"Tool Registry:\n{tools_text}"
         )

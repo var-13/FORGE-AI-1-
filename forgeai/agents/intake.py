@@ -64,13 +64,33 @@ class IntakeInterviewer:
         self.prompts_dir = prompts_dir
         self.max_questions = min(5, max(1, max_questions))
 
-    def run(
+    def prepare_questions(
         self,
         brief: str,
         docs_dir: Path,
+    ) -> tuple[list[str], list[str], str]:
+        """Inspect documents and generate <=5 clarifying questions for interactive intake."""
+        brief_clean = brief.strip()
+        if not brief_clean:
+            raise ValueError("Brief must not be empty.")
+
+        source_names, segments = load_documents(docs_dir)
+        doc_summary = summarize_documents(source_names, segments)
+        tools_desc = "\n".join(
+            f"- {spec.name}: {spec.description} ({spec.when_to_use})"
+            for spec in self.tool_registry.list_specs()
+        )
+        questions = self._generate_questions(brief_clean, doc_summary, tools_desc)
+        return questions, source_names, doc_summary
+
+    def compile_requirements(
+        self,
+        brief: str,
+        docs_dir: Path,
+        clarifying_qa: list[ClarifyingQA] | None = None,
         mode: IntakeMode = IntakeMode.UNATTENDED,
-        ask_fn: Callable[[str], str] | None = None,
     ) -> RequirementsDocument:
+        """Compile validated RequirementsDocument from brief, docs, and optional Q&A."""
         brief_clean = brief.strip()
         if not brief_clean:
             raise ValueError("Brief must not be empty.")
@@ -82,25 +102,11 @@ class IntakeInterviewer:
             for spec in self.tool_registry.list_specs()
         )
 
-        clarifying_qa: list[ClarifyingQA] = []
-        if mode == IntakeMode.INTERACTIVE:
-            questions = self._generate_questions(brief_clean, doc_summary, tools_desc)
-            prompt_reader = ask_fn or input
-            for idx, q in enumerate(questions[: self.max_questions], start=1):
-                ans = prompt_reader(f"[ForgeAI Intake Q{idx}/{len(questions)}] {q}\n> ").strip()
-                clarifying_qa.append(
-                    ClarifyingQA(
-                        question=q,
-                        answer=ans if ans else "No preference provided (use safe conservative default).",
-                        inferred=not bool(ans),
-                        assumption_note=None if ans else "Requester left answer blank; conservative default applied.",
-                    )
-                )
-
+        qa_items = (clarifying_qa or [])[: self.max_questions]
         extract_prompt = load_prompt("intake/extract_requirements.txt", self.prompts_dir)
         qa_text = (
-            "\n".join(f"Q: {item.question}\nA: {item.answer}" for item in clarifying_qa)
-            if clarifying_qa
+            "\n".join(f"Q: {item.question}\nA: {item.answer}" for item in qa_items)
+            if qa_items
             else f"Mode: {mode.value}. No interactive Q&A conducted; infer safe defaults and record assumptions."
         )
         user_msg = (
@@ -134,11 +140,40 @@ class IntakeInterviewer:
             must_answer_topics=payload.must_answer_topics,
             must_refuse_topics=payload.must_refuse_topics,
             requested_tools=filtered_tools,
-            clarifying_qa=clarifying_qa,
+            clarifying_qa=qa_items,
             assumptions=assumptions,
             unresolved_ambiguities=payload.unresolved_ambiguities,
             intake_mode=mode,
             source_files_inspected=source_names,
+        )
+
+    def run(
+        self,
+        brief: str,
+        docs_dir: Path,
+        mode: IntakeMode = IntakeMode.UNATTENDED,
+        ask_fn: Callable[[str], str] | None = None,
+    ) -> RequirementsDocument:
+        clarifying_qa: list[ClarifyingQA] = []
+        if mode == IntakeMode.INTERACTIVE:
+            questions, _, _ = self.prepare_questions(brief=brief, docs_dir=docs_dir)
+            prompt_reader = ask_fn or input
+            for idx, q in enumerate(questions[: self.max_questions], start=1):
+                ans = prompt_reader(f"[ForgeAI Intake Q{idx}/{len(questions)}] {q}\n> ").strip()
+                clarifying_qa.append(
+                    ClarifyingQA(
+                        question=q,
+                        answer=ans if ans else "No preference provided (use safe conservative default).",
+                        inferred=not bool(ans),
+                        assumption_note=None if ans else "Requester left answer blank; conservative default applied.",
+                    )
+                )
+
+        return self.compile_requirements(
+            brief=brief,
+            docs_dir=docs_dir,
+            clarifying_qa=clarifying_qa,
+            mode=mode,
         )
 
     def _generate_questions(self, brief: str, doc_summary: str, tools_desc: str) -> list[str]:

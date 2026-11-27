@@ -35,26 +35,33 @@ class GroundabilityGuard:
         chunks = chunk_segments(segments, chunk_size=700, chunk_overlap=100)
         retriever = HybridRetriever(chunks, RetrievalConfig(top_k=6, lexical_weight=0.55))
 
-        queries = [requirements.brief, *requirements.must_answer_topics]
+        queries = [requirements.brief, *requirements.must_answer_topics[:6]]
         seen_ids: set[str] = set()
         evidence_chunks: list[DocumentChunk] = []
         for q in queries:
-            for ch in retriever.retrieve(q, top_k=4):
+            for ch in retriever.retrieve(q, top_k=2):
                 if ch.chunk_id not in seen_ids:
                     seen_ids.add(ch.chunk_id)
                     evidence_chunks.append(ch)
-            if len(evidence_chunks) >= 18:
+            if len(evidence_chunks) >= 10:
                 break
 
         evidence_text = "\n".join(
-            f"[{c.source_file} | {c.page_or_row}] {c.text[:450]}"
-            for c in evidence_chunks[:18]
+            f"[{c.source_file} | {c.page_or_row}] {c.text[:320]}"
+            for c in evidence_chunks[:10]
         )
 
         system_prompt = load_prompt("groundability/check_groundability.txt", self.prompts_dir)
+        compact_req = (
+            f"Purpose: {requirements.agent_purpose}\n"
+            f"Scope: {requirements.scope}\n"
+            f"Must Answer: {requirements.must_answer_topics}\n"
+            f"Must Refuse: {requirements.must_refuse_topics}\n"
+            f"Requested Tools: {requirements.requested_tools}"
+        )
         user_msg = (
             f"Brief:\n{requirements.brief}\n\n"
-            f"Structured Requirements:\n{requirements.model_dump_json(indent=2)}\n\n"
+            f"Requirements Summary:\n{compact_req}\n\n"
             f"Available Source Files: {source_names}\n\n"
             f"Retrieved Document Evidence:\n{evidence_text}"
         )

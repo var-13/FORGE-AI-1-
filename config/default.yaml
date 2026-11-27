@@ -6,7 +6,7 @@ provider:
   judge_model: qwen2.5:7b
   temperature: 0.2
   judge_temperature: 0.0
-  timeout_seconds: 120
+  timeout_seconds: 420
   max_retries: 2
 
 pipeline:

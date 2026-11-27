@@ -95,27 +95,54 @@ class OllamaProvider(LLMProvider):
             "stream": False,
             "options": {
                 "temperature": self.temperature if temperature is None else temperature,
+                "num_ctx": 4096,
+                "num_predict": 1400,
             },
         }
         if json_mode:
             payload["format"] = "json"
 
         t0 = time.perf_counter()
-        try:
-            with httpx.Client(timeout=float(self.timeout_seconds)) as client:
-                resp = client.post(url, json=payload)
-                if resp.status_code == 404:
-                    raise ModelUnavailableError(
-                        f"Ollama model '{self.model}' not found at {self.base_url}. Run: ollama pull {self.model}"
-                    )
-                resp.raise_for_status()
-                data = resp.json()
-        except httpx.ConnectError as exc:
-            raise ModelUnavailableError(
-                f"Cannot connect to Ollama at {self.base_url}. Ensure Ollama is installed and running (`ollama serve`)."
-            ) from exc
-        except httpx.HTTPError as exc:
-            raise ModelUnavailableError(f"Ollama HTTP error: {exc}") from exc
+        timeout_cfg = httpx.Timeout(timeout=float(self.timeout_seconds), connect=10.0)
+        data: dict[str, Any] = {}
+        last_exc: Exception | None = None
+
+        for attempt in range(self.max_retries + 1):
+            try:
+                with httpx.Client(timeout=timeout_cfg) as client:
+                    resp = client.post(url, json=payload)
+                    if resp.status_code == 404:
+                        raise ModelUnavailableError(
+                            f"Ollama model '{self.model}' not found at {self.base_url}. Run: ollama pull {self.model}"
+                        )
+                    if resp.status_code >= 500 and attempt < self.max_retries:
+                        last_exc = httpx.HTTPStatusError(
+                            f"Server error {resp.status_code}", request=resp.request, response=resp
+                        )
+                        time.sleep(3.0 * (attempt + 1))
+                        continue
+                    resp.raise_for_status()
+                    data = resp.json()
+                    last_exc = None
+                    break
+            except httpx.TimeoutException as exc:
+                last_exc = exc
+                if attempt < self.max_retries:
+                    time.sleep(3.0 * (attempt + 1))
+                    continue
+                raise ModelUnavailableError(
+                    f"Ollama request timed out after {self.timeout_seconds}s. "
+                    "Increase FORGEAI_TIMEOUT_SECONDS in .env or config/default.yaml if running on CPU."
+                ) from exc
+            except httpx.ConnectError as exc:
+                raise ModelUnavailableError(
+                    f"Cannot connect to Ollama at {self.base_url}. Ensure Ollama is installed and running (`ollama serve`)."
+                ) from exc
+            except httpx.HTTPError as exc:
+                raise ModelUnavailableError(f"Ollama HTTP error: {exc}") from exc
+
+        if last_exc is not None:
+            raise ModelUnavailableError(f"Ollama HTTP error after retries: {last_exc}") from last_exc
 
         latency_ms = (time.perf_counter() - t0) * 1000.0
         content = data.get("message", {}).get("content", "")
