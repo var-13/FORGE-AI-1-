@@ -10,7 +10,8 @@ from pydantic import BaseModel, Field
 from forgeai.core.prompt_loader import load_prompt
 from forgeai.core.registry import ToolRegistry
 from forgeai.core.schemas import ClarifyingQA, IntakeMode, RequirementsDocument
-from forgeai.ingestion.loader import ExtractedSegment, load_documents
+from forgeai.ingestion.cache import get_cached_documents
+from forgeai.ingestion.loader import ExtractedSegment
 from forgeai.providers.base import LLMProvider
 
 
@@ -74,7 +75,7 @@ class IntakeInterviewer:
         if not brief_clean:
             raise ValueError("Brief must not be empty.")
 
-        source_names, segments = load_documents(docs_dir)
+        source_names, segments = get_cached_documents(docs_dir)
         doc_summary = summarize_documents(source_names, segments)
         tools_desc = "\n".join(
             f"- {spec.name}: {spec.description} ({spec.when_to_use})"
@@ -95,7 +96,7 @@ class IntakeInterviewer:
         if not brief_clean:
             raise ValueError("Brief must not be empty.")
 
-        source_names, segments = load_documents(docs_dir)
+        source_names, segments = get_cached_documents(docs_dir)
         doc_summary = summarize_documents(source_names, segments)
         tools_desc = "\n".join(
             f"- {spec.name}: {spec.description} ({spec.when_to_use})"

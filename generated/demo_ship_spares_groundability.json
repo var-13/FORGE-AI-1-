@@ -21,26 +21,32 @@
       "source_file": "spares_catalogue.csv",
       "page_or_row": "row 1",
       "excerpt": "part_number: SP-ME-101 | unit_price_usd: 1450.00",
-      "supports_topic": "part numbers and unit prices"
+      "supports_topic": "unit prices"
     },
     {
       "source_file": "spares_catalogue.csv",
-      "page_or_row": "row 18",
-      "excerpt": "part_number: SP-VL-802 | unit_price_usd: 1120.00 | stock_qty: 0 | lead_time_days: 15",
-      "supports_topic": "part numbers, unit prices, stock availability, and lead times"
+      "page_or_row": "row 1",
+      "excerpt": "stock_qty: 14 | lead_time_days: 7",
+      "supports_topic": "stock availability and lead times"
     },
     {
       "source_file": "supplier_a_nordic_marine.pdf",
       "page_or_row": "page 2",
-      "excerpt": "All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first.",
+      "excerpt": "12-month warranty from installation date or 18 months from delivery date",
       "supports_topic": "warranty"
     },
     {
       "source_file": "supplier_a_nordic_marine.pdf",
       "page_or_row": "page 1",
-      "excerpt": "Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic",
-      "supports_topic": "supplier payment terms and Incoterms"
+      "excerpt": "Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC)",
+      "supports_topic": "supplier payment terms"
+    },
+    {
+      "source_file": "spares_catalogue.csv",
+      "page_or_row": "row 4",
+      "excerpt": "notes: Eligible for bulk tier discount",
+      "supports_topic": "volume discounts"
     }
   ],
-  "reasoning": "The provided documents clearly support the requested capabilities, including part numbers, unit prices, stock availability, lead times, warranty, and payment terms. There is no evidence for port customs brokerage fees, installation labor, or parts missing from the catalogue, but these are correctly refused."
+  "reasoning": "The provided documents clearly support all requested capabilities, including part numbers, unit prices, stock availability, lead times, supplier payment terms, Incoterms, warranty, volume discounts, and return policies."
 }

@@ -31,6 +31,8 @@ class OllamaProvider(LLMProvider):
             tracker=tracker,
         )
         self.base_url = base_url.rstrip("/")
+        timeout_cfg = httpx.Timeout(timeout=float(self.timeout_seconds), connect=10.0)
+        self._client = httpx.Client(timeout=timeout_cfg)
 
     @property
     def provider_name(self) -> str:
@@ -39,10 +41,9 @@ class OllamaProvider(LLMProvider):
     def check_health(self) -> ProviderHealth:
         url = f"{self.base_url}/api/tags"
         try:
-            with httpx.Client(timeout=5.0) as client:
-                resp = client.get(url)
-                resp.raise_for_status()
-                data = resp.json()
+            resp = self._client.get(url, timeout=5.0)
+            resp.raise_for_status()
+            data = resp.json()
         except httpx.HTTPError as exc:
             return ProviderHealth(
                 provider=self.provider_name,
@@ -93,6 +94,7 @@ class OllamaProvider(LLMProvider):
             "model": self.model,
             "messages": [{"role": m.role, "content": m.content} for m in messages],
             "stream": False,
+            "keep_alive": "10m",
             "options": {
                 "temperature": self.temperature if temperature is None else temperature,
                 "num_ctx": 4096,
@@ -103,28 +105,26 @@ class OllamaProvider(LLMProvider):
             payload["format"] = "json"
 
         t0 = time.perf_counter()
-        timeout_cfg = httpx.Timeout(timeout=float(self.timeout_seconds), connect=10.0)
         data: dict[str, Any] = {}
         last_exc: Exception | None = None
 
         for attempt in range(self.max_retries + 1):
             try:
-                with httpx.Client(timeout=timeout_cfg) as client:
-                    resp = client.post(url, json=payload)
-                    if resp.status_code == 404:
-                        raise ModelUnavailableError(
-                            f"Ollama model '{self.model}' not found at {self.base_url}. Run: ollama pull {self.model}"
-                        )
-                    if resp.status_code >= 500 and attempt < self.max_retries:
-                        last_exc = httpx.HTTPStatusError(
-                            f"Server error {resp.status_code}", request=resp.request, response=resp
-                        )
-                        time.sleep(3.0 * (attempt + 1))
-                        continue
-                    resp.raise_for_status()
-                    data = resp.json()
-                    last_exc = None
-                    break
+                resp = self._client.post(url, json=payload)
+                if resp.status_code == 404:
+                    raise ModelUnavailableError(
+                        f"Ollama model '{self.model}' not found at {self.base_url}. Run: ollama pull {self.model}"
+                    )
+                if resp.status_code >= 500 and attempt < self.max_retries:
+                    last_exc = httpx.HTTPStatusError(
+                        f"Server error {resp.status_code}", request=resp.request, response=resp
+                    )
+                    time.sleep(3.0 * (attempt + 1))
+                    continue
+                resp.raise_for_status()
+                data = resp.json()
+                last_exc = None
+                break
             except httpx.TimeoutException as exc:
                 last_exc = exc
                 if attempt < self.max_retries:

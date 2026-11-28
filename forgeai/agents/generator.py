@@ -16,7 +16,7 @@ from forgeai.core.schemas import (
     RequirementsDocument,
     RetrievalConfig,
 )
-from forgeai.ingestion.loader import load_documents
+from forgeai.ingestion.cache import get_cached_documents
 from forgeai.providers.base import LLMProvider
 
 
@@ -91,7 +91,7 @@ class AgentGenerator:
         docs_dir: Path,
         agent_id: str | None = None,
     ) -> AgentDefinition:
-        source_names, segments = load_documents(docs_dir)
+        source_names, segments = get_cached_documents(docs_dir)
         tools_text = "\n".join(
             f"- {s.name}: {s.description} | Attach rule: {s.when_to_use}"
             for s in self.tool_registry.list_specs()

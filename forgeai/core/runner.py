@@ -18,9 +18,7 @@ from forgeai.core.schemas import (
     DocumentChunk,
     ToolCallTrace,
 )
-from forgeai.ingestion.chunker import chunk_segments
-from forgeai.ingestion.loader import load_documents
-from forgeai.ingestion.retrieval import HybridRetriever
+from forgeai.ingestion.cache import get_cached_retriever
 from forgeai.providers.base import LLMMessage, LLMProvider, extract_json_payload
 from forgeai.tools.base import ToolContext
 
@@ -44,13 +42,7 @@ class AgentRuntime:
 
         resolved_docs = docs_dir_override or Path(definition.docs_dir)
         self.docs_dir = resolved_docs
-        _, segments = load_documents(resolved_docs)
-        self.chunks = chunk_segments(
-            segments,
-            chunk_size=definition.retrieval_config.chunk_size,
-            chunk_overlap=definition.retrieval_config.chunk_overlap,
-        )
-        self.retriever = HybridRetriever(self.chunks, definition.retrieval_config)
+        self.chunks, self.retriever = get_cached_retriever(resolved_docs, definition.retrieval_config)
         self.tool_context = ToolContext(
             docs_dir=resolved_docs,
             allowed_sources=definition.knowledge_sources,

@@ -13,9 +13,7 @@ from forgeai.core.schemas import (
     RequirementsDocument,
     RetrievalConfig,
 )
-from forgeai.ingestion.chunker import chunk_segments
-from forgeai.ingestion.loader import load_documents
-from forgeai.ingestion.retrieval import HybridRetriever
+from forgeai.ingestion.cache import get_cached_documents, get_cached_retriever
 from forgeai.providers.base import LLMProvider
 
 
@@ -31,9 +29,8 @@ class GroundabilityGuard:
         requirements: RequirementsDocument,
         docs_dir: Path,
     ) -> tuple[GroundabilityReport, RequirementsDocument]:
-        source_names, segments = load_documents(docs_dir)
-        chunks = chunk_segments(segments, chunk_size=700, chunk_overlap=100)
-        retriever = HybridRetriever(chunks, RetrievalConfig(top_k=6, lexical_weight=0.55))
+        source_names, _ = get_cached_documents(docs_dir)
+        _, retriever = get_cached_retriever(docs_dir, RetrievalConfig(top_k=6, lexical_weight=0.55))
 
         queries = [requirements.brief, *requirements.must_answer_topics[:6]]
         seen_ids: set[str] = set()

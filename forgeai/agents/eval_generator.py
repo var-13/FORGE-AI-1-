@@ -15,8 +15,7 @@ from forgeai.core.schemas import (
     ExpectedBehavior,
     RequirementsDocument,
 )
-from forgeai.ingestion.chunker import chunk_segments
-from forgeai.ingestion.loader import load_documents
+from forgeai.ingestion.cache import get_cached_chunks, get_cached_documents
 from forgeai.providers.base import LLMProvider
 
 
@@ -44,8 +43,8 @@ class EvalGenerator:
         agent: AgentDefinition,
         dataset_id: str | None = None,
     ) -> EvalDataset:
-        source_names, segments = load_documents(docs_dir)
-        chunks = chunk_segments(segments, chunk_size=750, chunk_overlap=80)
+        source_names, _ = get_cached_documents(docs_dir)
+        chunks = get_cached_chunks(docs_dir, chunk_size=750, chunk_overlap=80)
 
         # Sample evenly across all source files so multi-doc and single-doc coverage is balanced
         per_file: dict[str, list[str]] = {name: [] for name in source_names}

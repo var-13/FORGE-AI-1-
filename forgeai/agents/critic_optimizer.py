@@ -171,6 +171,9 @@ class CriticOptimizer:
             if not failed or current_scorecard.pass_rate >= self.acceptance_threshold:
                 break
 
+            failed_ids = {f.case_id for f in failed}
+            targeted_cases = [c for c in dataset.cases if c.id in failed_ids]
+
             try:
                 patch = self._propose_patch(current_agent, current_scorecard, current_traces, dataset)
                 candidate_agent, diff_summary = _apply_targeted_patch(current_agent, patch)
@@ -180,12 +183,29 @@ class CriticOptimizer:
                     provider=self.runtime_provider,
                     tool_registry=self.tool_registry,
                 )
-                new_traces = run_evaluation_traces(runtime, dataset)
-                new_scorecard = self.judge.evaluate_dataset(
-                    dataset=dataset,
-                    traces=new_traces,
+                targeted_traces = [runtime.answer(c.question, case_id=c.id) for c in targeted_cases]
+                targeted_trace_map = {t.case_id: t for t in targeted_traces}
+                targeted_judgments = self.judge.evaluate_cases_batched(
+                    cases=targeted_cases,
+                    trace_map=targeted_trace_map,
                     agent=candidate_agent,
+                    batch_size=4,
+                )
+                targeted_judgment_map = {j.case_id: j for j in targeted_judgments}
+
+                # Merge targeted re-evaluation with cached passing results from current_scorecard
+                prev_trace_map = {t.case_id: t for t in current_traces}
+                prev_judgment_map = {j.case_id: j for j in current_scorecard.case_results}
+                merged_traces = [targeted_trace_map.get(c.id, prev_trace_map[c.id]) for c in dataset.cases]
+                merged_judgments = [targeted_judgment_map.get(c.id, prev_judgment_map[c.id]) for c in dataset.cases]
+
+                from forgeai.evaluation.scorecard import compute_scorecard
+
+                new_scorecard = compute_scorecard(
                     iteration=iteration,
+                    agent_version=candidate_agent.version,
+                    judgments=merged_judgments,
+                    traces=merged_traces,
                 )
             except BudgetExceededError:
                 budget_stopped = True
@@ -215,14 +235,45 @@ class CriticOptimizer:
                     candidate_agent.model_dump_json(indent=2), encoding="utf-8"
                 )
                 import json as _json
+
                 (versions_dir / f"traces_iter_{iteration}.json").write_text(
-                    _json.dumps([t.model_dump() for t in new_traces], indent=2), encoding="utf-8"
+                    _json.dumps([t.model_dump() for t in merged_traces], indent=2), encoding="utf-8"
                 )
 
             if not reverted:
                 current_agent = candidate_agent
                 current_scorecard = new_scorecard
-                current_traces = new_traces
+                current_traces = merged_traces
+
+        # Complete final regression evaluation across ALL cases if optimization modified the agent
+        if current_agent.version != initial_agent.version and not budget_stopped:
+            try:
+                final_runtime = AgentRuntime(
+                    definition=current_agent,
+                    provider=self.runtime_provider,
+                    tool_registry=self.tool_registry,
+                )
+                full_traces = run_evaluation_traces(final_runtime, dataset)
+                full_scorecard = self.judge.evaluate_dataset(
+                    dataset=dataset,
+                    traces=full_traces,
+                    agent=current_agent,
+                    iteration=len(history),
+                    batch_size=4,
+                )
+                if full_scorecard.pass_rate < initial_scorecard.pass_rate:
+                    current_agent = initial_agent
+                    scorecards.append(initial_scorecard)
+                else:
+                    scorecards[-1] = full_scorecard
+                    if versions_dir is not None:
+                        import json as _json
+
+                        (versions_dir / f"traces_iter_{len(history)}.json").write_text(
+                            _json.dumps([t.model_dump() for t in full_traces], indent=2), encoding="utf-8"
+                        )
+            except BudgetExceededError:
+                budget_stopped = True
 
         return current_agent, scorecards, history, budget_stopped
 

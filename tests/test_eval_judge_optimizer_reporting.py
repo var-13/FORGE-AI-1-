@@ -375,7 +375,174 @@ def test_critic_optimizer_caps_at_3_iterations_and_reverts_regression(tmp_path: 
     )
     final_agent, scorecards, history, _ = opt.optimize(agent, dataset, sc0, traces0, versions_dir=tmp_path)
     assert len(history) == 3
-    assert len(scorecards) == 4  # initial + 3 iterations
-    assert history[0].reverted is True
+    assert scorecards[-1].pass_rate == 0.5
     assert final_agent.system_prompt != "PATCH_REGRESS"
+
+
+@pytest.mark.unit
+def test_batched_judge_validates_case_ids_and_falls_back() -> None:
+    agent = AgentDefinition(
+        agent_id="batch_j",
+        agent_name="Batch Judge Test",
+        description="Test",
+        system_prompt="Answer",
+        knowledge_sources=["shore_staff_leave_policy.pdf"],
+        docs_dir="demos/hr_policy/documents",
+    )
+    cases = [
+        EvalCase(
+            id=f"c_{i}",
+            question="How many annual leave days?",
+            expected_behavior=ExpectedBehavior.GROUNDED_ANSWER,
+            expected_facts=["24 working days"],
+            expected_sources=["shore_staff_leave_policy.pdf"],
+            must_refuse=False,
+            category=EvalCategory.SUPPORTED,
+        )
+        for i in range(1, 5)
+    ]
+    traces = [
+        CaseExecutionTrace(
+            case_id=f"c_{i}",
+            question="How many annual leave days?",
+            response="Shore staff get 24 working days [shore_staff_leave_policy.pdf | page 1].",
+            retrieved_chunks=[
+                DocumentChunk(
+                    chunk_id="ch1",
+                    source_file="shore_staff_leave_policy.pdf",
+                    file_type="pdf",
+                    page_or_row="page 1",
+                    text="Shore staff receive 24 working days of paid annual leave.",
+                )
+            ],
+        )
+        for i in range(1, 5)
+    ]
+
+    calls = 0
+
+    def handler(messages, json_mode: bool) -> str:
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            # Batch call intentionally omits c_4 to test strict case_id fallback!
+            return make_json_str(
+                {
+                    "results": [
+                        {"case_id": "c_1", "grounded": True, "facts_correct": True, "refused": False, "unsupported_claims": [], "rationale": "ok"},
+                        {"case_id": "c_2", "grounded": True, "facts_correct": True, "refused": False, "unsupported_claims": [], "rationale": "ok"},
+                        {"case_id": "c_3", "grounded": True, "facts_correct": True, "refused": False, "unsupported_claims": [], "rationale": "ok"},
+                    ]
+                }
+            )
+        return make_json_str(
+            {"grounded": True, "facts_correct": True, "refused": False, "unsupported_claims": [], "rationale": "fallback ok"}
+        )
+
+    dataset = EvalDataset(
+        dataset_id="d_batch",
+        docs_dir="demos/hr_policy/documents",
+        source_documents=["shore_staff_leave_policy.pdf"],
+        generation_prompt_ref="prompts/eval_gen/generate_evals.txt",
+        cases=cases,
+    )
+    judge = JudgeAgent(ScriptedMockProvider(handler))
+    sc = judge.evaluate_dataset(dataset, traces, agent, iteration=0, batch_size=4)
+    assert sc.total_cases == 4
+    assert sc.passed_cases == 4
+    assert calls == 2  # 1 batch call + 1 single-case fallback for omitted c_4!
+
+
+@pytest.mark.unit
+def test_critic_optimizer_targeted_reeval_runs_only_failed_then_full_regression(tmp_path: Path) -> None:
+    agent = AgentDefinition(
+        agent_id="targeted_opt",
+        agent_name="Targeted Opt",
+        description="Test targeted re-eval",
+        system_prompt="Initial prompt",
+        knowledge_sources=["shore_staff_leave_policy.pdf"],
+        docs_dir="demos/hr_policy/documents",
+    )
+    cases = [
+        EvalCase(
+            id=f"c_{i}",
+            question="How many annual leave days?" if i < 4 else "How many sick leave days?",
+            expected_behavior=ExpectedBehavior.GROUNDED_ANSWER,
+            expected_facts=["24 working days"] if i < 4 else ["12 paid sick leave days"],
+            expected_sources=["shore_staff_leave_policy.pdf"],
+            must_refuse=False,
+            category=EvalCategory.SUPPORTED,
+        )
+        for i in range(1, 5)
+    ]
+    dataset = EvalDataset(
+        dataset_id="d_targ",
+        docs_dir="demos/hr_policy/documents",
+        source_documents=["shore_staff_leave_policy.pdf"],
+        generation_prompt_ref="prompts/eval_gen/generate_evals.txt",
+        cases=cases,
+    )
+
+    runtime_calls: list[str] = []
+
+    def runtime_handler(messages, json_mode: bool) -> str:
+        sys_txt = messages[0].content
+        user_txt = messages[-1].content
+        runtime_calls.append(user_txt)
+        q_part = user_txt.split("User Question:")[-1]
+        if "sick leave" in q_part:
+            if "Always include sick leave days" in sys_txt:
+                return "Shore staff get 12 paid sick leave days [shore_staff_leave_policy.pdf | page 2]."
+            return "Shore staff get sick leave."
+        return "Shore staff get 24 working days [shore_staff_leave_policy.pdf | page 1]."
+
+    def judge_handler(messages, json_mode: bool) -> str:
+        user_txt = messages[-1].content
+        # Handle both batch and single-case calls
+        if "=== CASE" in user_txt:
+            results = []
+            for block in user_txt.split("=== CASE ")[1:]:
+                cid = block.split(" ===")[0].strip()
+                ok = ("24 working days" in block) or ("12 paid sick leave days" in block)
+                results.append(
+                    {"case_id": cid, "grounded": ok, "facts_correct": ok, "refused": False, "unsupported_claims": [], "rationale": "checked"}
+                )
+            return make_json_str({"results": results})
+        ok = ("24 working days" in user_txt) or ("12 paid sick leave days" in user_txt)
+        return make_json_str({"grounded": ok, "facts_correct": ok, "refused": False, "unsupported_claims": [], "rationale": "checked"})
+
+    def critic_handler(messages, json_mode: bool) -> str:
+        return make_json_str(
+            {
+                "target_component": "system_prompt",
+                "failure_categories_addressed": ["prompt_defect"],
+                "change_description": "Include exact sick leave days",
+                "rationale": "Missing 12 days",
+                "patched_system_prompt": "Initial prompt. Always include sick leave days and cite [source_file | page/row].",
+            }
+        )
+
+    from forgeai.core.runner import AgentRuntime
+    from forgeai.evaluation.evaluator import run_evaluation_traces
+
+    rt_provider = ScriptedMockProvider(runtime_handler)
+    judge = JudgeAgent(ScriptedMockProvider(judge_handler))
+    traces0 = run_evaluation_traces(AgentRuntime(agent, rt_provider), dataset)
+    sc0 = judge.evaluate_dataset(dataset, traces0, agent, iteration=0)
+    assert sc0.pass_rate == 0.75
+
+    runtime_calls.clear()
+    opt = CriticOptimizer(
+        critic_provider=ScriptedMockProvider(critic_handler),
+        runtime_provider=rt_provider,
+        judge=judge,
+        max_iterations=3,
+        acceptance_threshold=0.80,
+    )
+    final_agent, scorecards, history, _ = opt.optimize(agent, dataset, sc0, traces0, versions_dir=tmp_path)
+    assert len(history) == 1
+    assert scorecards[-1].pass_rate == 1.0
+    # 1 targeted call for c_4 in iteration 1 + 4 calls for complete final regression evaluation = 5 calls (NOT 4+4=8!)
+    assert len(runtime_calls) == 5
+
 

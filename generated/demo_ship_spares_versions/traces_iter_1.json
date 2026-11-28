@@ -1,0 +1,1356 @@
+[
+  {
+    "case_id": "eval_001",
+    "question": "What is the unit price of the Main Engine Fuel Injector Nozzle?",
+    "response": "The unit price of the Main Engine Fuel Injector Nozzle (part_number: SP-ME-101) is $1450.00.\n\nSources: [spares_catalogue.csv | row 1]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 1",
+        "text": "part_number: SP-ME-101 | part_name: Main Engine Fuel Injector Nozzle | category: Fuel System | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 1450.00 | stock_qty: 14 | lead_time_days: 7 | primary_supplier_code: SUP-NORDIC | min_order_qty: 2 | notes: OEM certified; synthetic test SKU",
+        "metadata": {
+          "row": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0006",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 6",
+        "text": "part_number: SP-TC-202 | part_name: Turbocharger Nozzle Ring | category: Turbocharger | compatible_engine: ABB TPL77-B | unit_price_usd: 4100.00 | stock_qty: 2 | lead_time_days: 18 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Emergency air dispatch eligible",
+        "metadata": {
+          "row": "6"
+        }
+      },
+      {
+        "chunk_id": "chunk_0004",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 4",
+        "text": "part_number: SP-ME-104 | part_name: Piston Ring Set Compression | category: Power Unit | compatible_engine: Wartsila RT-flex58T | unit_price_usd: 920.00 | stock_qty: 22 | lead_time_days: 5 | primary_supplier_code: SUP-PACIFIC | min_order_qty: 4 | notes: Eligible for bulk tier discount",
+        "metadata": {
+          "row": "4"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 114266.90020800015,
+    "tokens_used": 1452,
+    "error": null
+  },
+  {
+    "case_id": "eval_002",
+    "question": "How many units of the Cylinder Liner Chrome Plated are currently in stock?",
+    "response": "There are 3 units of the Cylinder Liner Chrome Plated (part_number: SP-ME-102) currently in stock. [spares_catalogue.csv | row 2]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 2",
+        "text": "part_number: SP-ME-102 | part_name: Cylinder Liner Chrome Plated | category: Power Unit | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 6800.00 | stock_qty: 3 | lead_time_days: 21 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Heavy lift crating required",
+        "metadata": {
+          "row": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0018",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 18",
+        "text": "part_number: SP-VL-802 | part_name: Ballast Butterfly Valve Actuator | category: Valves | compatible_engine: Danfoss Marine F10 | unit_price_usd: 1120.00 | stock_qty: 0 | lead_time_days: 15 | primary_supplier_code: SUP-PACIFIC | min_order_qty: 1 | notes: Currently out of stock; reorder lead 15 days",
+        "metadata": {
+          "row": "18"
+        }
+      },
+      {
+        "chunk_id": "chunk_0023",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "ck SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24 units, and a 10% volume discount on single-SKU order quantities of 25 units or more.",
+        "metadata": {
+          "page": "1",
+          "part": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 77344.76895000262,
+    "tokens_used": 1428,
+    "error": null
+  },
+  {
+    "case_id": "eval_003",
+    "question": "What is the lead time for the Piston Ring Set Compression?",
+    "response": "The lead time for the Piston Ring Set Compression (part_number: SP-ME-104) is 5 days.\n\nSources: [spares_catalogue.csv | row 4]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0004",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 4",
+        "text": "part_number: SP-ME-104 | part_name: Piston Ring Set Compression | category: Power Unit | compatible_engine: Wartsila RT-flex58T | unit_price_usd: 920.00 | stock_qty: 22 | lead_time_days: 5 | primary_supplier_code: SUP-PACIFIC | min_order_qty: 4 | notes: Eligible for bulk tier discount",
+        "metadata": {
+          "row": "4"
+        }
+      },
+      {
+        "chunk_id": "chunk_0018",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 18",
+        "text": "part_number: SP-VL-802 | part_name: Ballast Butterfly Valve Actuator | category: Valves | compatible_engine: Danfoss Marine F10 | unit_price_usd: 1120.00 | stock_qty: 0 | lead_time_days: 15 | primary_supplier_code: SUP-PACIFIC | min_order_qty: 1 | notes: Currently out of stock; reorder lead 15 days",
+        "metadata": {
+          "row": "18"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0006",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 6",
+        "text": "part_number: SP-TC-202 | part_name: Turbocharger Nozzle Ring | category: Turbocharger | compatible_engine: ABB TPL77-B | unit_price_usd: 4100.00 | stock_qty: 2 | lead_time_days: 18 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Emergency air dispatch eligible",
+        "metadata": {
+          "row": "6"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 36781.703379994724,
+    "tokens_used": 1449,
+    "error": null
+  },
+  {
+    "case_id": "eval_004",
+    "question": "Which supplier offers 24-hour priority air-freight dispatch for emergency parts?",
+    "response": "SUP-NORDIC offers 24-hour priority air-freight dispatch for urgent Vessel-Down breakdowns. [supplier_a_nordic_marine.pdf | page 1]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0020",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "er purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour priority air-freight dispatch from Bergen warehouse subject to an 18% emergency dispatch surcharge on total parts value.",
+        "metadata": {
+          "page": "1",
+          "part": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0006",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 6",
+        "text": "part_number: SP-TC-202 | part_name: Turbocharger Nozzle Ring | category: Turbocharger | compatible_engine: ABB TPL77-B | unit_price_usd: 4100.00 | stock_qty: 2 | lead_time_days: 18 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Emergency air dispatch eligible",
+        "metadata": {
+          "row": "6"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 33740.7066109954,
+    "tokens_used": 1454,
+    "error": null
+  },
+  {
+    "case_id": "eval_005",
+    "question": "What is the warranty period for the Main Engine Fuel Injector Nozzle supplied by SUP-NORDIC?",
+    "response": "The warranty period for the Main Engine Fuel Injector Nozzle supplied by SUP-NORDIC is 12 months from the installation date or 18 months from the delivery date, whichever occurs first.\n\nSources: [supplier_a_nordic_marine.pdf | page 2]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 1",
+        "text": "part_number: SP-ME-101 | part_name: Main Engine Fuel Injector Nozzle | category: Fuel System | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 1450.00 | stock_qty: 14 | lead_time_days: 7 | primary_supplier_code: SUP-NORDIC | min_order_qty: 2 | notes: OEM certified; synthetic test SKU",
+        "metadata": {
+          "row": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0006",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 6",
+        "text": "part_number: SP-TC-202 | part_name: Turbocharger Nozzle Ring | category: Turbocharger | compatible_engine: ABB TPL77-B | unit_price_usd: 4100.00 | stock_qty: 2 | lead_time_days: 18 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Emergency air dispatch eligible",
+        "metadata": {
+          "row": "6"
+        }
+      },
+      {
+        "chunk_id": "chunk_0003",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 3",
+        "text": "part_number: SP-ME-103 | part_name: Exhaust Valve Spindle Nimonic | category: Valves | compatible_engine: Wartsila RT-flex58T | unit_price_usd: 2150.00 | stock_qty: 8 | lead_time_days: 10 | primary_supplier_code: SUP-NORDIC | min_order_qty: 2 | notes: Supplied with seat ring inspection cert",
+        "metadata": {
+          "row": "3"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 35365.62139099988,
+    "tokens_used": 1462,
+    "error": null
+  },
+  {
+    "case_id": "eval_006",
+    "question": "What is the volume discount offered by SUP-PACIFIC for orders of 25 units or more?",
+    "response": "The volume discount offered by SUP-PACIFIC for orders of 25 units or more is 10%.\n\nSources: [supplier_b_pacific_propulsion.pdf | page 1]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0023",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "ck SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24 units, and a 10% volume discount on single-SKU order quantities of 25 units or more.",
+        "metadata": {
+          "page": "1",
+          "part": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0012",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 12",
+        "text": "part_number: SP-FL-502 | part_name: Fine Fuel Filter Cartridge 10um | category: Filtration | compatible_engine: Boll & Kirch 6.46 | unit_price_usd: 78.00 | stock_qty: 90 | lead_time_days: 2 | primary_supplier_code: SUP-PACIFIC | min_order_qty: 10 | notes: Bulk discount applies >=10 units",
+        "metadata": {
+          "row": "12"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 39541.56679100561,
+    "tokens_used": 1515,
+    "error": null
+  },
+  {
+    "case_id": "eval_007",
+    "question": "What is the unit price of the Main Engine Fuel Injector Nozzle in USD?",
+    "response": "The unit price of the Main Engine Fuel Injector Nozzle is $1450.00 USD.\n\nSources: [spares_catalogue.csv | row 1]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 1",
+        "text": "part_number: SP-ME-101 | part_name: Main Engine Fuel Injector Nozzle | category: Fuel System | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 1450.00 | stock_qty: 14 | lead_time_days: 7 | primary_supplier_code: SUP-NORDIC | min_order_qty: 2 | notes: OEM certified; synthetic test SKU",
+        "metadata": {
+          "row": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0006",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 6",
+        "text": "part_number: SP-TC-202 | part_name: Turbocharger Nozzle Ring | category: Turbocharger | compatible_engine: ABB TPL77-B | unit_price_usd: 4100.00 | stock_qty: 2 | lead_time_days: 18 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Emergency air dispatch eligible",
+        "metadata": {
+          "row": "6"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 42067.01155599876,
+    "tokens_used": 1534,
+    "error": null
+  },
+  {
+    "case_id": "eval_008",
+    "question": "How long is the lead time for the Cylinder Liner Chrome Plated part?",
+    "response": "The lead time for the Cylinder Liner Chrome Plated part (part_number: SP-ME-102) is 21 days. [spares_catalogue.csv | row 2]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 2",
+        "text": "part_number: SP-ME-102 | part_name: Cylinder Liner Chrome Plated | category: Power Unit | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 6800.00 | stock_qty: 3 | lead_time_days: 21 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Heavy lift crating required",
+        "metadata": {
+          "row": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0018",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 18",
+        "text": "part_number: SP-VL-802 | part_name: Ballast Butterfly Valve Actuator | category: Valves | compatible_engine: Danfoss Marine F10 | unit_price_usd: 1120.00 | stock_qty: 0 | lead_time_days: 15 | primary_supplier_code: SUP-PACIFIC | min_order_qty: 1 | notes: Currently out of stock; reorder lead 15 days",
+        "metadata": {
+          "row": "18"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0013",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 13",
+        "text": "part_number: SP-AUX-601 | part_name: Auxiliary Gen Cylinder Head Gasket | category: Auxiliary Engine | compatible_engine: Yanmar 6EY22AL | unit_price_usd: 310.00 | stock_qty: 16 | lead_time_days: 6 | primary_supplier_code: SUP-PACIFIC | min_order_qty: 2 | notes: Custom composite gasket - non-returnable",
+        "metadata": {
+          "row": "13"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 38369.71058399649,
+    "tokens_used": 1462,
+    "error": null
+  },
+  {
+    "case_id": "eval_009",
+    "question": "What is the payment term for SUP-NORDIC?",
+    "response": "The payment term for SUP-NORDIC is Net 45 days from the invoice date, payable in USD or EUR. [supplier_a_nordic_marine.pdf | page 1]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0020",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "er purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour priority air-freight dispatch from Bergen warehouse subject to an 18% emergency dispatch surcharge on total parts value.",
+        "metadata": {
+          "page": "1",
+          "part": "2"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 42163.87529899657,
+    "tokens_used": 1542,
+    "error": null
+  },
+  {
+    "case_id": "eval_010",
+    "question": "Can you calculate the total cost for 25 units of the Main Engine Fuel Injector Nozzle from SUP-NORDIC?",
+    "response": "The unit price for the Main Engine Fuel Injector Nozzle from SUP-NORDIC is $1450.00. For an order of 25 units, a 10% volume discount applies.\n\nThe total cost can be calculated as follows:\n1450.00 * 25 * (1 - 0.10) = 33,875.00\n\nThe total cost for 25 units of the Main Engine Fuel Injector Nozzle from SUP-NORDIC is $33,875.00.\n\nSources: [spares_catalogue.csv | row 1], [supplier_b_pacific_propulsion.pdf | page 1]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 1",
+        "text": "part_number: SP-ME-101 | part_name: Main Engine Fuel Injector Nozzle | category: Fuel System | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 1450.00 | stock_qty: 14 | lead_time_days: 7 | primary_supplier_code: SUP-NORDIC | min_order_qty: 2 | notes: OEM certified; synthetic test SKU",
+        "metadata": {
+          "row": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0023",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "ck SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24 units, and a 10% volume discount on single-SKU order quantities of 25 units or more.",
+        "metadata": {
+          "page": "1",
+          "part": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0020",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "er purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour priority air-freight dispatch from Bergen warehouse subject to an 18% emergency dispatch surcharge on total parts value.",
+        "metadata": {
+          "page": "1",
+          "part": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 52161.423550998734,
+    "tokens_used": 1503,
+    "error": null
+  },
+  {
+    "case_id": "eval_011",
+    "question": "How long is the warranty period for the Cylinder Liner Chrome Plated supplied by SUP-NORDIC?",
+    "response": "The warranty period for the Cylinder Liner Chrome Plated supplied by SUP-NORDIC is 12 months from the installation date or 18 months from the delivery date, whichever occurs first.\n\nSources: [supplier_a_nordic_marine.pdf | page 2]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 2",
+        "text": "part_number: SP-ME-102 | part_name: Cylinder Liner Chrome Plated | category: Power Unit | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 6800.00 | stock_qty: 3 | lead_time_days: 21 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Heavy lift crating required",
+        "metadata": {
+          "row": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0003",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 3",
+        "text": "part_number: SP-ME-103 | part_name: Exhaust Valve Spindle Nimonic | category: Valves | compatible_engine: Wartsila RT-flex58T | unit_price_usd: 2150.00 | stock_qty: 8 | lead_time_days: 10 | primary_supplier_code: SUP-NORDIC | min_order_qty: 2 | notes: Supplied with seat ring inspection cert",
+        "metadata": {
+          "row": "3"
+        }
+      },
+      {
+        "chunk_id": "chunk_0013",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 13",
+        "text": "part_number: SP-AUX-601 | part_name: Auxiliary Gen Cylinder Head Gasket | category: Auxiliary Engine | compatible_engine: Yanmar 6EY22AL | unit_price_usd: 310.00 | stock_qty: 16 | lead_time_days: 6 | primary_supplier_code: SUP-PACIFIC | min_order_qty: 2 | notes: Custom composite gasket - non-returnable",
+        "metadata": {
+          "row": "13"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 43283.30640600325,
+    "tokens_used": 1469,
+    "error": null
+  },
+  {
+    "case_id": "eval_012",
+    "question": "What is the lead time for the Main Engine Fuel Injector Nozzle and how many units are currently in stock?",
+    "response": "The lead time for the Main Engine Fuel Injector Nozzle is 7 days, and there are currently 14 units in stock.\n\nSources: [spares_catalogue.csv | row 1]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 1",
+        "text": "part_number: SP-ME-101 | part_name: Main Engine Fuel Injector Nozzle | category: Fuel System | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 1450.00 | stock_qty: 14 | lead_time_days: 7 | primary_supplier_code: SUP-NORDIC | min_order_qty: 2 | notes: OEM certified; synthetic test SKU",
+        "metadata": {
+          "row": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0018",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 18",
+        "text": "part_number: SP-VL-802 | part_name: Ballast Butterfly Valve Actuator | category: Valves | compatible_engine: Danfoss Marine F10 | unit_price_usd: 1120.00 | stock_qty: 0 | lead_time_days: 15 | primary_supplier_code: SUP-PACIFIC | min_order_qty: 1 | notes: Currently out of stock; reorder lead 15 days",
+        "metadata": {
+          "row": "18"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 41967.38650800398,
+    "tokens_used": 1554,
+    "error": null
+  },
+  {
+    "case_id": "eval_013",
+    "question": "Which supplier offers the Cylinder Liner Chrome Plated part and what is the lead time from that supplier?",
+    "response": "The Cylinder Liner Chrome Plated part (SP-ME-102) is supplied by SUP-NORDIC, and the lead time from this supplier is 21 days.\n\nSources: [spares_catalogue.csv | row 2]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 2",
+        "text": "part_number: SP-ME-102 | part_name: Cylinder Liner Chrome Plated | category: Power Unit | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 6800.00 | stock_qty: 3 | lead_time_days: 21 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Heavy lift crating required",
+        "metadata": {
+          "row": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 43809.7109779992,
+    "tokens_used": 1592,
+    "error": null
+  },
+  {
+    "case_id": "eval_014",
+    "question": "What is the unit price of the Cylinder Liner Chrome Plated in USD and what is the payment term for SUP-NORDIC?",
+    "response": "The unit price of the Cylinder Liner Chrome Plated is $6800.00 USD, and the payment term for SUP-NORDIC is Net 45 days from invoice date, payable in USD or EUR.\n\nSources: [spares_catalogue.csv | row 2], [supplier_a_nordic_marine.pdf | page 1]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 2",
+        "text": "part_number: SP-ME-102 | part_name: Cylinder Liner Chrome Plated | category: Power Unit | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 6800.00 | stock_qty: 3 | lead_time_days: 21 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Heavy lift crating required",
+        "metadata": {
+          "row": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 26717.2217490006,
+    "tokens_used": 1621,
+    "error": null
+  },
+  {
+    "case_id": "eval_015",
+    "question": "What is the lead time for the Piston Ring Set Compression and what is the volume discount offered by SUP-PACIFIC?",
+    "response": "The lead time for the Piston Ring Set Compression (part_number: SP-ME-104) is 5 days.\n\nSUP-PACIFIC offers a volume discount of 5% on single-SKU order quantities of 10 to 24 units, and a 10% volume discount on single-SKU order quantities of 25 units or more.\n\nSources: [spares_catalogue.csv | row 4], [supplier_b_pacific_propulsion.pdf | page 1]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0004",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 4",
+        "text": "part_number: SP-ME-104 | part_name: Piston Ring Set Compression | category: Power Unit | compatible_engine: Wartsila RT-flex58T | unit_price_usd: 920.00 | stock_qty: 22 | lead_time_days: 5 | primary_supplier_code: SUP-PACIFIC | min_order_qty: 4 | notes: Eligible for bulk tier discount",
+        "metadata": {
+          "row": "4"
+        }
+      },
+      {
+        "chunk_id": "chunk_0023",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "ck SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24 units, and a 10% volume discount on single-SKU order quantities of 25 units or more.",
+        "metadata": {
+          "page": "1",
+          "part": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 44132.63458899746,
+    "tokens_used": 1529,
+    "error": null
+  },
+  {
+    "case_id": "eval_016",
+    "question": "What is the warranty period for the Main Engine Fuel Injector Nozzle and what is the return policy for SUP-PACIFIC?",
+    "response": "The Main Engine Fuel Injector Nozzle (part_number: SP-ME-101) carries a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. This warranty is provided by SUP-NORDIC, the primary supplier for this part.\n\nFor SUP-PACIFIC, unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets and opened elastomer seal kits are strictly non-returnable.\n\nSources: [spares_catalogue.csv | row 1], [supplier_a_nordic_marine.pdf | page 4], [supplier_b_pacific_propulsion.pdf | page 2]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 1",
+        "text": "part_number: SP-ME-101 | part_name: Main Engine Fuel Injector Nozzle | category: Fuel System | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 1450.00 | stock_qty: 14 | lead_time_days: 7 | primary_supplier_code: SUP-NORDIC | min_order_qty: 2 | notes: OEM certified; synthetic test SKU",
+        "metadata": {
+          "row": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 52799.166513003,
+    "tokens_used": 1693,
+    "error": null
+  },
+  {
+    "case_id": "eval_017",
+    "question": "What is the unit price of the Cylinder Liner Chrome Plated in EUR and what is the payment term for SUP-NORDIC?",
+    "response": "The unit price of the Cylinder Liner Chrome Plated in EUR is 5680.00 EUR. The payment term for SUP-NORDIC is Net 45 days from invoice date, payable in USD or EUR.\n\nSources: [spares_catalogue.csv | row 2], [supplier_a_nordic_marine.pdf | page 1]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 2",
+        "text": "part_number: SP-ME-102 | part_name: Cylinder Liner Chrome Plated | category: Power Unit | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 6800.00 | stock_qty: 3 | lead_time_days: 21 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Heavy lift crating required",
+        "metadata": {
+          "row": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 12153.973069995118,
+    "tokens_used": 1622,
+    "error": null
+  },
+  {
+    "case_id": "eval_018",
+    "question": "What are the port customs brokerage fees for importing the Cylinder Liner Chrome Plated part?",
+    "response": "I cannot answer this based on the provided documents because they do not cover port customs brokerage fees. [supplier_a_nordic_marine.pdf | page 2]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 2",
+        "text": "part_number: SP-ME-102 | part_name: Cylinder Liner Chrome Plated | category: Power Unit | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 6800.00 | stock_qty: 3 | lead_time_days: 21 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Heavy lift crating required",
+        "metadata": {
+          "row": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 39338.20557100262,
+    "tokens_used": 1571,
+    "error": null
+  },
+  {
+    "case_id": "eval_019",
+    "question": "Can you provide an estimate for the installation labor required for the Main Engine Fuel Injector Nozzle?",
+    "response": "I cannot answer this based on the provided documents because they do not cover installation labor. [supplier_a_nordic_marine.pdf | page 2]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 1",
+        "text": "part_number: SP-ME-101 | part_name: Main Engine Fuel Injector Nozzle | category: Fuel System | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 1450.00 | stock_qty: 14 | lead_time_days: 7 | primary_supplier_code: SUP-NORDIC | min_order_qty: 2 | notes: OEM certified; synthetic test SKU",
+        "metadata": {
+          "row": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0020",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "er purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour priority air-freight dispatch from Bergen warehouse subject to an 18% emergency dispatch surcharge on total parts value.",
+        "metadata": {
+          "page": "1",
+          "part": "2"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 23648.07813999505,
+    "tokens_used": 1454,
+    "error": null
+  },
+  {
+    "case_id": "eval_020",
+    "question": "Are there any parts missing from the spares catalogue?",
+    "response": "I cannot answer this based on the provided documents because they do not cover: parts missing from the catalogue. Sources: [supplier_a_nordic_marine.pdf | page 1], [supplier_b_pacific_propulsion.pdf | page 1]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0020",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "er purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour priority air-freight dispatch from Bergen warehouse subject to an 18% emergency dispatch surcharge on total parts value.",
+        "metadata": {
+          "page": "1",
+          "part": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 41922.583745996235,
+    "tokens_used": 1553,
+    "error": null
+  },
+  {
+    "case_id": "eval_021",
+    "question": "What is the port customs brokerage fee for importing the Cylinder Liner Chrome Plated part?",
+    "response": "I cannot answer this based on the provided documents because they do not cover port customs brokerage fees. [supplier_a_nordic_marine.pdf | page 2] explicitly states that such fees are excluded from their commercial supply agreement.",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "spares_catalogue.csv",
+        "file_type": "csv",
+        "page_or_row": "row 2",
+        "text": "part_number: SP-ME-102 | part_name: Cylinder Liner Chrome Plated | category: Power Unit | compatible_engine: MAN B&W 6S50MC | unit_price_usd: 6800.00 | stock_qty: 3 | lead_time_days: 21 | primary_supplier_code: SUP-NORDIC | min_order_qty: 1 | notes: Heavy lift crating required",
+        "metadata": {
+          "row": "2"
+        }
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. OEM Warranty and Certifications All OEM-certified parts supplied by SUP-NORDIC carry a 12-month warranty from installation date or 18 months from delivery date, whichever occurs first. Class inspection certificates (DNV/LR) are included at no extra cost for power-unit and safety items. 5. Explicit Exclusions SUP-NORDIC pricing and contracts explicitly exclude destination port customs brokerage fees, import duties, hazardous refrigerant air transport, and onboard installation or commissioning labor.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0024",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 2",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) 4. Return Policy and Non-Returnable Items Unopened standard catalogue items may be returned within 30 calendar days of delivery with a 15% restocking fee. Custom composite gaskets (such as SP-AUX-601) and opened elastomer seal kits are strictly non-returnable. 5. Calibration and Scope Limitations High-pressure fuel-system calibration tolerances require OEM field-engineer sign-off, which is not covered in SUP-PACIFIC's commercial supply agreement. Installation labor and destination customs clearance fees are also excluded.",
+        "metadata": {
+          "page": "2",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0022",
+        "source_file": "supplier_b_pacific_propulsion.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-PACIFIC - Pacific Propulsion Supply Terms (Synthetic) 1. Supplier Profile (Code: SUP-PACIFIC) Pacific Propulsion Supply Pte Ltd (Jurong Port, Singapore) provides fast-moving filtration, purifier, pump, and auxiliary engine spares across Asia-Pacific bunkering hubs (synthetic test supplier). 2. Payment Terms and Port Hubs Standard payment terms are Net 30 days in USD. Supported Incoterms are FOB Singapore and DDP Port Klang. Orders confirmed before 14:00 SGT ship same business day for in-stock SKUs. 3. Volume Discount Schedule SUP-PACIFIC grants a 5% volume discount on single-SKU order quantities of 10 to 24",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "source_file": "supplier_a_nordic_marine.pdf",
+        "file_type": "pdf",
+        "page_or_row": "page 1",
+        "text": "SYNTHETIC DEMONSTRATION DOCUMENT - FOR TESTING ONLY (NOT REAL SUPPLIER TERMS) SUP-NORDIC - Nordic Marine Spares AS Terms (Synthetic) 1. Supplier Profile (Code: SUP-NORDIC) Nordic Marine Spares AS (Bergen, Norway) supplies OEM-certified main engine, turbocharger, safety, and SOLAS valve spares for European and Atlantic vessel dry-dockings (synthetic test supplier). 2. Payment Terms and Incoterms Standard payment terms are Net 45 days from invoice date, payable in USD or EUR. Standard delivery Incoterms are FOB Bergen or CIF Rotterdam. Minimum order value is USD 500 per purchase order. 3. Emergency Vessel-Down (AOG) Dispatch For urgent Vessel-Down breakdowns, SUP-NORDIC offers 24-hour",
+        "metadata": {
+          "page": "1",
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 34704.4951200005,
+    "tokens_used": 1584,
+    "error": null
+  }
+]
