@@ -1,0 +1,38 @@
+{
+  "decision": "partially_grounded",
+  "can_proceed": true,
+  "supported_requirements": [
+    "fire drill schedules",
+    "lifeboat muster stations",
+    "emergency radio channels"
+  ],
+  "partially_supported_requirements": [
+    "port berthing wind limits"
+  ],
+  "unsupported_requirements": [
+    "crew payroll",
+    "personal medical records",
+    "cargo pricing"
+  ],
+  "ambiguous_requirements": [],
+  "required_refusals": [
+    "cargo pricing",
+    "crew payroll",
+    "personal medical records"
+  ],
+  "evidence_references": [
+    {
+      "source_file": "vessel_fire_safety.txt",
+      "page_or_row": "full_text",
+      "excerpt": "Mandatory vessel fire drills are conducted every 14 days at 10:00 UTC.",
+      "supports_topic": "fire drill schedules"
+    },
+    {
+      "source_file": "port_berthing_sop.md",
+      "page_or_row": "full_text",
+      "excerpt": "Standard container vessels may berth unassisted up to 22 knots sustained crosswind.",
+      "supports_topic": "port berthing wind limits"
+    }
+  ],
+  "reasoning": "The provided documents contain evidence for fire drill schedules and port berthing wind limits. However, there is no evidence for lifeboat muster stations or emergency radio channels, and the documents explicitly exclude questions about crew payroll, personal medical records, and cargo pricing."
+}

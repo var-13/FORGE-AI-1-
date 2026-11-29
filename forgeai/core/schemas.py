@@ -141,12 +141,47 @@ class EvalCase(BaseModel):
 
     id: str
     question: str
-    expected_behavior: ExpectedBehavior
+    expected_behavior: ExpectedBehavior = ExpectedBehavior.GROUNDED_ANSWER
     expected_facts: list[str] = Field(default_factory=list)
     expected_sources: list[str] = Field(default_factory=list)
     must_refuse: bool = False
     expected_tools: list[str] = Field(default_factory=list)
     category: EvalCategory = EvalCategory.SUPPORTED
+
+    @field_validator("expected_behavior", mode="before")
+    @classmethod
+    def normalize_expected_behavior(cls, value: Any) -> ExpectedBehavior:
+        if isinstance(value, ExpectedBehavior):
+            return value
+        raw = str(value or "").strip().lower()
+        if raw in {"grounded_answer", "grounded", "answer", "direct_answer", "supported"}:
+            return ExpectedBehavior.GROUNDED_ANSWER
+        if raw in {"refusal", "refuse", "out_of_scope", "reject", "decline"}:
+            return ExpectedBehavior.REFUSAL
+        if raw in {"clarify_or_partial", "clarify", "partial", "ambiguous"}:
+            return ExpectedBehavior.CLARIFY_OR_PARTIAL
+        return ExpectedBehavior.GROUNDED_ANSWER
+
+    @field_validator("category", mode="before")
+    @classmethod
+    def normalize_category(cls, value: Any) -> EvalCategory:
+        if isinstance(value, EvalCategory):
+            return value
+        raw = str(value or "").strip().lower()
+        for member in EvalCategory:
+            if raw == member.value:
+                return member
+        if "refus" in raw or "scope" in raw:
+            return EvalCategory.OUT_OF_SCOPE
+        if "multi" in raw:
+            return EvalCategory.MULTI_DOC
+        if "ambig" in raw:
+            return EvalCategory.AMBIGUOUS
+        if "para" in raw:
+            return EvalCategory.PARAPHRASED
+        if "tool" in raw:
+            return EvalCategory.TOOL_USE
+        return EvalCategory.EDGE_CASE
 
 
 class EvalDataset(BaseModel):

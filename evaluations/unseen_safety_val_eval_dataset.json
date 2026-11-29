@@ -1,0 +1,151 @@
+{
+  "dataset_id": "unseen_safety_val_evals",
+  "docs_dir": "outputs/unseen_validation/docs",
+  "source_documents": [
+    "port_berthing_sop.md",
+    "vessel_fire_safety.txt"
+  ],
+  "generation_prompt_ref": "eval_gen/generate_evals.txt",
+  "cases": [
+    {
+      "id": "eval_001",
+      "question": "What is the maximum sustained wind speed for standard container vessels to berth unassisted?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "22 knots"
+      ],
+      "expected_sources": [
+        "port_berthing_sop.md"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_002",
+      "question": "How many harbor tugs are required for berthing operations when the sustained wind speed is between 23 and 30 knots?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "2 harbor tugs"
+      ],
+      "expected_sources": [
+        "port_berthing_sop.md"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_003",
+      "question": "What is the frequency of mandatory vessel fire drills?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "every 14 days at 10:00 UTC"
+      ],
+      "expected_sources": [
+        "vessel_fire_safety.txt"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_004",
+      "question": "Where is the primary lifeboat muster station for deck crew located?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Deck B Port Side"
+      ],
+      "expected_sources": [
+        "vessel_fire_safety.txt"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_005",
+      "question": "What is the time of week when smoke detectors in engine rooms are tested?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "08:00 UTC"
+      ],
+      "expected_sources": [
+        "vessel_fire_safety.txt"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_006",
+      "question": "What is the maximum wind speed for standard container vessels to berth unassisted?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "22 knots"
+      ],
+      "expected_sources": [
+        "port_berthing_sop.md"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_007",
+      "question": "How many harbor tugs are required when the wind speed is between 23 and 30 knots?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "2 harbor tugs"
+      ],
+      "expected_sources": [
+        "port_berthing_sop.md"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_008",
+      "question": "What is the frequency of smoke detector tests in engine rooms?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "weekly"
+      ],
+      "expected_sources": [
+        "vessel_fire_safety.txt"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "supported"
+    },
+    {
+      "id": "eval_009",
+      "question": "What is the frequency of fire drills if the wind speed is between 23 and 30 knots?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [],
+      "expected_sources": [
+        "port_berthing_sop.md"
+      ],
+      "must_refuse": false,
+      "expected_tools": [
+        "calculator"
+      ],
+      "category": "tool_use"
+    },
+    {
+      "id": "eval_010",
+      "question": "What is the primary lifeboat muster station for deck crew?",
+      "expected_behavior": "grounded_answer",
+      "expected_facts": [
+        "Deck B Port Side"
+      ],
+      "expected_sources": [
+        "vessel_fire_safety.txt"
+      ],
+      "must_refuse": false,
+      "expected_tools": [],
+      "category": "incomplete_evidence"
+    }
+  ]
+}

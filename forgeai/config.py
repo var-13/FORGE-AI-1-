@@ -18,8 +18,8 @@ class ProviderConfig(BaseModel):
     ollama_base_url: str = "http://localhost:11434"
     openai_base_url: str = "https://api.openai.com/v1"
     openai_api_key: str | None = None
-    model: str = "qwen2.5:7b"
-    judge_model: str = "qwen2.5:7b"
+    model: str = "qwen2.5:3b"
+    judge_model: str = "qwen2.5:3b"
     temperature: float = 0.2
     judge_temperature: float = 0.0
     timeout_seconds: int = 420

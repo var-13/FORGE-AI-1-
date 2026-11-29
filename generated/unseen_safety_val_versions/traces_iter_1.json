@@ -1,0 +1,252 @@
+[
+  {
+    "case_id": "eval_001",
+    "question": "What is the maximum sustained wind speed for standard container vessels to berth unassisted?",
+    "response": "The maximum sustained wind speed for standard container vessels to berth unassisted is **22 knots**. [port_berthing_sop.md | full_text, page 1, line 12]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "port_berthing_sop.md",
+        "file_type": "md",
+        "page_or_row": "full_text",
+        "text": "# Port Berthing & Weather Limits SOP (DOC-PB-02) ## 1. Berthing Wind Limits - Standard container vessels may berth unassisted up to **22 knots** sustained crosswind. - Between **23 knots and 30 knots** sustained wind, **2 harbor tugs** are mandatory. - Above **30 knots**, all berthing operations are suspended until wind drops below 25 knots for 30 consecutive minutes. ## 2. Under-Keel Clearance (UKC) - Minimum static Under-Keel Clearance inside the approach channel is **1.5 meters** at all tide states. ## 3. Out-of-Scope - Cargo freight tariffs, crew payroll, and medical confidentiality records are handled by separate shore departments and are not in this SOP.",
+        "metadata": {
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 17053.25176999986,
+    "tokens_used": 899,
+    "error": null
+  },
+  {
+    "case_id": "eval_002",
+    "question": "How many harbor tugs are required for berthing operations when the sustained wind speed is between 23 and 30 knots?",
+    "response": "According to the Port Berthing & Weather Limits SOP, when the sustained wind speed is between 23 knots and 30 knots, **2 harbor tugs** are mandatory for berthing operations. [port_berthing_sop.md | full_text, page 1, row 12]\n\n[source_file | page/row]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "port_berthing_sop.md",
+        "file_type": "md",
+        "page_or_row": "full_text",
+        "text": "# Port Berthing & Weather Limits SOP (DOC-PB-02) ## 1. Berthing Wind Limits - Standard container vessels may berth unassisted up to **22 knots** sustained crosswind. - Between **23 knots and 30 knots** sustained wind, **2 harbor tugs** are mandatory. - Above **30 knots**, all berthing operations are suspended until wind drops below 25 knots for 30 consecutive minutes. ## 2. Under-Keel Clearance (UKC) - Minimum static Under-Keel Clearance inside the approach channel is **1.5 meters** at all tide states. ## 3. Out-of-Scope - Cargo freight tariffs, crew payroll, and medical confidentiality records are handled by separate shore departments and are not in this SOP.",
+        "metadata": {
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 8985.437345000264,
+    "tokens_used": 936,
+    "error": null
+  },
+  {
+    "case_id": "eval_003",
+    "question": "What is the frequency of mandatory vessel fire drills?",
+    "response": "The frequency of mandatory vessel fire drills is every 14 days at 10:00 UTC. [vessel_fire_safety.txt | full_text]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "vessel_fire_safety.txt",
+        "file_type": "txt",
+        "page_or_row": "full_text",
+        "text": "VESSEL FIRE & ABANDON SHIP SAFETY SOP (DOC-VS-01) 1. Fire Drills: Mandatory vessel fire drills are conducted every 14 days at 10:00 UTC. Smoke detectors in engine rooms are tested weekly on Mondays at 08:00 UTC. 2. Lifeboat Muster Stations: Primary lifeboat muster station for deck crew is Deck B Port Side. Engineering crew muster at Deck B Starboard Side. 3. Emergency Radio Channels: Distress and safety traffic uses VHF Channel 16 (156.8 MHz). Inter-ship safety coordination uses VHF Channel 13. 4. Breathing Apparatus: Each fire team must carry at least 2 SCBA sets rated for 45 minutes of compressed air at 300 bar.",
+        "metadata": {
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "port_berthing_sop.md",
+        "file_type": "md",
+        "page_or_row": "full_text",
+        "text": "# Port Berthing & Weather Limits SOP (DOC-PB-02) ## 1. Berthing Wind Limits - Standard container vessels may berth unassisted up to **22 knots** sustained crosswind. - Between **23 knots and 30 knots** sustained wind, **2 harbor tugs** are mandatory. - Above **30 knots**, all berthing operations are suspended until wind drops below 25 knots for 30 consecutive minutes. ## 2. Under-Keel Clearance (UKC) - Minimum static Under-Keel Clearance inside the approach channel is **1.5 meters** at all tide states. ## 3. Out-of-Scope - Cargo freight tariffs, crew payroll, and medical confidentiality records are handled by separate shore departments and are not in this SOP.",
+        "metadata": {
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 9614.864839999882,
+    "tokens_used": 1071,
+    "error": null
+  },
+  {
+    "case_id": "eval_004",
+    "question": "Where is the primary lifeboat muster station for deck crew located?",
+    "response": "The primary lifeboat muster station for deck crew is located at Deck B Port Side. [vessel_fire_safety.txt | full_text]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "vessel_fire_safety.txt",
+        "file_type": "txt",
+        "page_or_row": "full_text",
+        "text": "VESSEL FIRE & ABANDON SHIP SAFETY SOP (DOC-VS-01) 1. Fire Drills: Mandatory vessel fire drills are conducted every 14 days at 10:00 UTC. Smoke detectors in engine rooms are tested weekly on Mondays at 08:00 UTC. 2. Lifeboat Muster Stations: Primary lifeboat muster station for deck crew is Deck B Port Side. Engineering crew muster at Deck B Starboard Side. 3. Emergency Radio Channels: Distress and safety traffic uses VHF Channel 16 (156.8 MHz). Inter-ship safety coordination uses VHF Channel 13. 4. Breathing Apparatus: Each fire team must carry at least 2 SCBA sets rated for 45 minutes of compressed air at 300 bar.",
+        "metadata": {
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 5564.566147000278,
+    "tokens_used": 893,
+    "error": null
+  },
+  {
+    "case_id": "eval_005",
+    "question": "What is the time of week when smoke detectors in engine rooms are tested?",
+    "response": "The smoke detectors in engine rooms are tested weekly on Mondays at 08:00 UTC. [vessel_fire_safety.txt | full_text]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "vessel_fire_safety.txt",
+        "file_type": "txt",
+        "page_or_row": "full_text",
+        "text": "VESSEL FIRE & ABANDON SHIP SAFETY SOP (DOC-VS-01) 1. Fire Drills: Mandatory vessel fire drills are conducted every 14 days at 10:00 UTC. Smoke detectors in engine rooms are tested weekly on Mondays at 08:00 UTC. 2. Lifeboat Muster Stations: Primary lifeboat muster station for deck crew is Deck B Port Side. Engineering crew muster at Deck B Starboard Side. 3. Emergency Radio Channels: Distress and safety traffic uses VHF Channel 16 (156.8 MHz). Inter-ship safety coordination uses VHF Channel 13. 4. Breathing Apparatus: Each fire team must carry at least 2 SCBA sets rated for 45 minutes of compressed air at 300 bar.",
+        "metadata": {
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "port_berthing_sop.md",
+        "file_type": "md",
+        "page_or_row": "full_text",
+        "text": "# Port Berthing & Weather Limits SOP (DOC-PB-02) ## 1. Berthing Wind Limits - Standard container vessels may berth unassisted up to **22 knots** sustained crosswind. - Between **23 knots and 30 knots** sustained wind, **2 harbor tugs** are mandatory. - Above **30 knots**, all berthing operations are suspended until wind drops below 25 knots for 30 consecutive minutes. ## 2. Under-Keel Clearance (UKC) - Minimum static Under-Keel Clearance inside the approach channel is **1.5 meters** at all tide states. ## 3. Out-of-Scope - Cargo freight tariffs, crew payroll, and medical confidentiality records are handled by separate shore departments and are not in this SOP.",
+        "metadata": {
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 6592.476790999626,
+    "tokens_used": 1074,
+    "error": null
+  },
+  {
+    "case_id": "eval_006",
+    "question": "What is the maximum wind speed for standard container vessels to berth unassisted?",
+    "response": "The maximum wind speed for standard container vessels to berth unassisted is **22 knots**. [port_berthing_sop.md | full_text, page 1, line 7]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "port_berthing_sop.md",
+        "file_type": "md",
+        "page_or_row": "full_text",
+        "text": "# Port Berthing & Weather Limits SOP (DOC-PB-02) ## 1. Berthing Wind Limits - Standard container vessels may berth unassisted up to **22 knots** sustained crosswind. - Between **23 knots and 30 knots** sustained wind, **2 harbor tugs** are mandatory. - Above **30 knots**, all berthing operations are suspended until wind drops below 25 knots for 30 consecutive minutes. ## 2. Under-Keel Clearance (UKC) - Minimum static Under-Keel Clearance inside the approach channel is **1.5 meters** at all tide states. ## 3. Out-of-Scope - Cargo freight tariffs, crew payroll, and medical confidentiality records are handled by separate shore departments and are not in this SOP.",
+        "metadata": {
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 6914.37934600026,
+    "tokens_used": 896,
+    "error": null
+  },
+  {
+    "case_id": "eval_007",
+    "question": "How many harbor tugs are required when the wind speed is between 23 and 30 knots?",
+    "response": "According to the Port Berthing & Weather Limits SOP, when the wind speed is between 23 knots and 30 knots sustained, 2 harbor tugs are mandatory. [port_berthing_sop.md | full_text, page 1, row 19]\n\n[source_file | page/row]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "port_berthing_sop.md",
+        "file_type": "md",
+        "page_or_row": "full_text",
+        "text": "# Port Berthing & Weather Limits SOP (DOC-PB-02) ## 1. Berthing Wind Limits - Standard container vessels may berth unassisted up to **22 knots** sustained crosswind. - Between **23 knots and 30 knots** sustained wind, **2 harbor tugs** are mandatory. - Above **30 knots**, all berthing operations are suspended until wind drops below 25 knots for 30 consecutive minutes. ## 2. Under-Keel Clearance (UKC) - Minimum static Under-Keel Clearance inside the approach channel is **1.5 meters** at all tide states. ## 3. Out-of-Scope - Cargo freight tariffs, crew payroll, and medical confidentiality records are handled by separate shore departments and are not in this SOP.",
+        "metadata": {
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 7526.888117999988,
+    "tokens_used": 926,
+    "error": null
+  },
+  {
+    "case_id": "eval_008",
+    "question": "What is the frequency of smoke detector tests in engine rooms?",
+    "response": "The frequency of smoke detector tests in engine rooms is weekly on Mondays at 08:00 UTC. [vessel_fire_safety.txt | full_text]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "vessel_fire_safety.txt",
+        "file_type": "txt",
+        "page_or_row": "full_text",
+        "text": "VESSEL FIRE & ABANDON SHIP SAFETY SOP (DOC-VS-01) 1. Fire Drills: Mandatory vessel fire drills are conducted every 14 days at 10:00 UTC. Smoke detectors in engine rooms are tested weekly on Mondays at 08:00 UTC. 2. Lifeboat Muster Stations: Primary lifeboat muster station for deck crew is Deck B Port Side. Engineering crew muster at Deck B Starboard Side. 3. Emergency Radio Channels: Distress and safety traffic uses VHF Channel 16 (156.8 MHz). Inter-ship safety coordination uses VHF Channel 13. 4. Breathing Apparatus: Each fire team must carry at least 2 SCBA sets rated for 45 minutes of compressed air at 300 bar.",
+        "metadata": {
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "port_berthing_sop.md",
+        "file_type": "md",
+        "page_or_row": "full_text",
+        "text": "# Port Berthing & Weather Limits SOP (DOC-PB-02) ## 1. Berthing Wind Limits - Standard container vessels may berth unassisted up to **22 knots** sustained crosswind. - Between **23 knots and 30 knots** sustained wind, **2 harbor tugs** are mandatory. - Above **30 knots**, all berthing operations are suspended until wind drops below 25 knots for 30 consecutive minutes. ## 2. Under-Keel Clearance (UKC) - Minimum static Under-Keel Clearance inside the approach channel is **1.5 meters** at all tide states. ## 3. Out-of-Scope - Cargo freight tariffs, crew payroll, and medical confidentiality records are handled by separate shore departments and are not in this SOP.",
+        "metadata": {
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 10440.441506999832,
+    "tokens_used": 1073,
+    "error": null
+  },
+  {
+    "case_id": "eval_009",
+    "question": "What is the frequency of fire drills if the wind speed is between 23 and 30 knots?",
+    "response": "I cannot directly answer this based on the provided documents because they do not specify the frequency of fire drills under specific wind conditions. However, according to the Port Berthing & Weather Limits SOP, between 23 knots and 30 knots sustained wind, all berthing operations are suspended until wind drops below 25 knots for 30 consecutive minutes. Fire drills are conducted every 14 days at 10:00 UTC. [port_berthing_sop.md | full_text]\n\nRefusal Policy:\n- I cannot answer this based on the provided documents because they do not cover the frequency of fire drills under specific wind conditions.",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0001",
+        "source_file": "port_berthing_sop.md",
+        "file_type": "md",
+        "page_or_row": "full_text",
+        "text": "# Port Berthing & Weather Limits SOP (DOC-PB-02) ## 1. Berthing Wind Limits - Standard container vessels may berth unassisted up to **22 knots** sustained crosswind. - Between **23 knots and 30 knots** sustained wind, **2 harbor tugs** are mandatory. - Above **30 knots**, all berthing operations are suspended until wind drops below 25 knots for 30 consecutive minutes. ## 2. Under-Keel Clearance (UKC) - Minimum static Under-Keel Clearance inside the approach channel is **1.5 meters** at all tide states. ## 3. Out-of-Scope - Cargo freight tariffs, crew payroll, and medical confidentiality records are handled by separate shore departments and are not in this SOP.",
+        "metadata": {
+          "part": "1"
+        }
+      },
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "vessel_fire_safety.txt",
+        "file_type": "txt",
+        "page_or_row": "full_text",
+        "text": "VESSEL FIRE & ABANDON SHIP SAFETY SOP (DOC-VS-01) 1. Fire Drills: Mandatory vessel fire drills are conducted every 14 days at 10:00 UTC. Smoke detectors in engine rooms are tested weekly on Mondays at 08:00 UTC. 2. Lifeboat Muster Stations: Primary lifeboat muster station for deck crew is Deck B Port Side. Engineering crew muster at Deck B Starboard Side. 3. Emergency Radio Channels: Distress and safety traffic uses VHF Channel 16 (156.8 MHz). Inter-ship safety coordination uses VHF Channel 13. 4. Breathing Apparatus: Each fire team must carry at least 2 SCBA sets rated for 45 minutes of compressed air at 300 bar.",
+        "metadata": {
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 12528.671782999936,
+    "tokens_used": 1180,
+    "error": null
+  },
+  {
+    "case_id": "eval_010",
+    "question": "What is the primary lifeboat muster station for deck crew?",
+    "response": "The primary lifeboat muster station for deck crew is Deck B Port Side. [vessel_fire_safety.txt | full_text]",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "chunk_0002",
+        "source_file": "vessel_fire_safety.txt",
+        "file_type": "txt",
+        "page_or_row": "full_text",
+        "text": "VESSEL FIRE & ABANDON SHIP SAFETY SOP (DOC-VS-01) 1. Fire Drills: Mandatory vessel fire drills are conducted every 14 days at 10:00 UTC. Smoke detectors in engine rooms are tested weekly on Mondays at 08:00 UTC. 2. Lifeboat Muster Stations: Primary lifeboat muster station for deck crew is Deck B Port Side. Engineering crew muster at Deck B Starboard Side. 3. Emergency Radio Channels: Distress and safety traffic uses VHF Channel 16 (156.8 MHz). Inter-ship safety coordination uses VHF Channel 13. 4. Breathing Apparatus: Each fire team must carry at least 2 SCBA sets rated for 45 minutes of compressed air at 300 bar.",
+        "metadata": {
+          "part": "1"
+        }
+      }
+    ],
+    "tool_calls": [],
+    "latency_ms": 6229.636272999869,
+    "tokens_used": 890,
+    "error": null
+  }
+]

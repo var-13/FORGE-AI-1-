@@ -25,6 +25,16 @@ ForgeAI uses a deterministic Python pipeline (`forgeai/core/orchestrator.py`) co
 
 ---
 
+## Technology Stack
+
+- **Backend & Orchestration:** Python 3.11+, Pydantic v2, PyYAML, Typer, Rich
+- **LLM Integration:** Ollama REST API (`qwen2.5:3b` default) & OpenAI-compatible endpoints via `httpx`
+- **Document Parsing & Retrieval:** `pypdf`, `python-docx`, `rank-bm25`, `scikit-learn` (TF-IDF)
+- **Web Application:** FastAPI, Uvicorn, Jinja2, Server-Sent Events (SSE), SQLite, ReportLab (PDF export)
+- **Testing:** `pytest`, `pytest-mock`, Playwright (Chromium)
+
+---
+
 ## Folder Structure
 
 ```text
@@ -79,7 +89,7 @@ cp .env.example .env
 
 ## Model & Ollama Setup
 
-ForgeAI defaults to **Ollama** running locally with `qwen2.5:7b` for both generation and Judge evaluation.
+ForgeAI defaults to **Ollama** running locally with `qwen2.5:3b` for both generation and Judge evaluation.
 
 ```bash
 # Install Ollama (Linux)
@@ -87,7 +97,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 
 # Start Ollama server and pull the default model
 ollama serve &
-ollama pull qwen2.5:7b
+ollama pull qwen2.5:3b
 
 # Verify ForgeAI sees the runtime and model
 python -m forgeai doctor
@@ -219,6 +229,23 @@ Generated reports are written to `reports/<run_id>_report.md` and `reports/<run_
 python -m forgeai report --latest
 python -m forgeai report --run-id demo_hr_policy
 ```
+
+---
+
+## API Documentation
+
+When the web server is running (`python -m forgeai.web`), FastAPI automatically serves interactive API documentation:
+- **Swagger UI:** `http://127.0.0.1:8000/docs`
+- **ReDoc:** `http://127.0.0.1:8000/redoc`
+
+---
+
+## Security Considerations
+
+- **Upload Validation:** Server-side extension allowlist (`.pdf`, `.csv`, `.txt`, `.md`, `.docx`), 15 MB per-file / 50 MB per-project limits, filename sanitization, and path-traversal protection.
+- **Tool Sandboxing:** `csv_lookup` is scoped strictly to authorized files inside `docs_dir`; `calculator` uses safe AST evaluation (no `eval`/`exec`); `public_weather_api` restricts requests to Open-Meteo endpoints.
+- **Credential Protection:** API keys are stored server-side and masked in all UI/API responses; `.env` is excluded from Git.
+- **Prompt Injection Defense:** Retrieved document chunks are delimited as untrusted factual data inside `AgentRuntime`.
 
 ---
 
