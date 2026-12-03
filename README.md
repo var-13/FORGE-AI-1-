@@ -1,7 +1,8 @@
-# ForgeAI – The Agent That Builds Agents
-
+# ForgeAI – The Agent That Builds Agents 
 **ForgeAI** is an autonomous agent-building factory that takes a plain-paragraph brief and a folder of source documents, interviews the requester (interactively or unattended), verifies document groundability, synthesizes a validated declarative agent definition, auto-generates at least 20 document-backed evaluation cases, scores the agent with a bias-defended hybrid judge, applies up to 3 targeted Critic–Optimizer improvements, and ships a runnable agent alongside an honest quality report.
 
+---
+demo vedio : https://drive.google.com/file/d/1YRMZubDZAM80OzXnVyZmvOlH-l7VOLrI/view?usp=sharing
 ---
 
 ## Architecture
